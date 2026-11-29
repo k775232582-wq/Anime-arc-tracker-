@@ -1,0 +1,17 @@
+{
+  "name": "Anime Arc Tracker",
+  "short_name": "Anime Tracker",
+  "description": "Track anime by story arcs.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10141c",
+  "theme_color": "#151923",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

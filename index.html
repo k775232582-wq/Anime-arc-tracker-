@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151923">
+<meta name="description" content="Track anime by story arcs and episode progress.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>Anime Arc Tracker</title>
+</head>
+<body>
+<header class="top">
+  <div><div class="eyebrow">YOUR PERSONAL ANIME DATABASE</div><h1>Anime Arc Tracker</h1></div>
+  <button id="backupBtn" class="icon-btn" aria-label="Backup data" title="Backup / restore">↥</button>
+</header>
+<main>
+  <section class="stats" aria-label="Statistics">
+    <article><strong id="animeCount">0</strong><span>Anime</span></article>
+    <article><strong id="arcCount">0</strong><span>Total arcs</span></article>
+    <article><strong id="completedCount">0</strong><span>Completed</span></article>
+  </section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="library">Library</button>
+    <button class="tab" data-tab="arcs">Arcs</button>
+    <button class="tab" data-tab="stats">Stats</button>
+  </nav>
+
+  <section id="libraryPanel" class="panel">
+    <div class="section-head"><h2>My anime library</h2><button id="addAnimeBtn" class="primary">＋ Add anime</button></div>
+    <div id="animeList" class="list"></div>
+    <p id="emptyLibrary" class="empty hidden">Your library is empty. Add your first anime.</p>
+  </section>
+
+  <section id="arcsPanel" class="panel hidden">
+    <div class="section-head"><h2>Story arcs</h2></div>
+    <label for="animeSelect">Choose anime</label>
+    <select id="animeSelect"></select>
+    <div id="arcList" class="list"></div>
+    <p id="emptyArcs" class="empty hidden">No arcs yet. Add the first story arc below.</p>
+    <form id="arcForm" class="form-card">
+      <h3>Add a story arc</h3>
+      <label>Arc name<input id="arcName" required maxlength="80" placeholder="e.g. Chunin Exams"></label>
+      <div class="two">
+        <label>Start episode<input id="arcStart" type="number" min="1" value="1" required></label>
+        <label>End episode<input id="arcEnd" type="number" min="1" value="12" required></label>
+      </div>
+      <button class="primary" type="submit">Add story arc</button>
+    </form>
+  </section>
+
+  <section id="statsPanel" class="panel hidden">
+    <h2>Your statistics</h2>
+    <div class="progress-card">
+      <div class="big-number"><span id="statsCompleted">0</span><small> completed arcs</small></div>
+      <div class="bar"><span id="overallBar"></span></div>
+      <div id="statusBreakdown" class="breakdown"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="animeDialog">
+  <form id="animeForm" method="dialog" class="dialog-form">
+    <div class="section-head"><h2>Add anime</h2><button type="button" class="close" data-close="animeDialog">×</button></div>
+    <label>Anime title<input id="animeTitle" required maxlength="100" placeholder="e.g. Demon Slayer"></label>
+    <label>Format<select id="animeFormat"><option>TV</option><option>Movie</option><option>OVA</option><option>ONA</option><option>Special</option></select></label>
+    <button class="primary" type="submit">Save anime</button>
+  </form>
+</dialog>
+
+<dialog id="backupDialog">
+  <form method="dialog" class="dialog-form">
+    <div class="section-head"><h2>Backup & restore</h2><button type="button" class="close" data-close="backupDialog">×</button></div>
+    <p class="muted">Your tracker data is saved on this device. Export a backup regularly so you can move it to another phone.</p>
+    <button type="button" id="exportBtn" class="primary">Download backup</button>
+    <label class="file-label">Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label>
+  </form>
+</dialog>
+
+<div id="toast" role="status" class="toast" aria-live="polite"></div>
+<footer>ANIME ARC TRACKER · Data stays on this device</footer>
+<script src="app.js"></script>
+</body>
+</html>
