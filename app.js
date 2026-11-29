@@ -25,7 +25,7 @@ function listCoverMarkup(list){const members=listMembers(list);return members.sl
 function renderLists(){
  const grid=$("listsGrid");if(!grid)return;
  const visible=data.lists||[];
- $("listCount").textContent=all.length;
+ $("listCount").textContent=visible.length;
  $("emptyLists").classList.toggle("hidden",visible.length>0);
  grid.innerHTML=visible.map(list=>{const members=listMembers(list);return `<button type="button" class="list-card" data-open-list="${list.id}"><span class="list-cover-stack">${listCoverMarkup(list)}</span><span class="list-summary-text"><strong>${esc(list.name)}</strong><small>${members.length} ${members.length===1?"Title":"Titles"} <i>·</i> <span class="list-privacy">Personal</span></small></span><span class="list-more" aria-hidden="true">⋮</span></button>`}).join("");
  hydrateImages();
@@ -39,50 +39,76 @@ function editActiveList(){const list=data.lists.find(l=>l.id===activeListId);if(
 function listOptions(){const list=data.lists.find(l=>l.id===activeListId);if(!list)return;const action=prompt("List options:\n1 Rename list\n2 Move list up\n3 Move list down\n4 Delete list\nEnter 1–4");if(action===null)return;if(action==="1"){editActiveList();return}if(action==="2"||action==="3"){const i=data.lists.findIndex(x=>x.id===activeListId),j=i+(action==="2"?-1:1);if(j<0||j>=data.lists.length){toast("List is already at that position");return}[data.lists[i],data.lists[j]]=[data.lists[j],data.lists[i]];save();toast("List order updated");return}if(action==="4"&&confirm(`Delete “${list.name}”? Your anime library will stay unchanged.`)){data.lists=data.lists.filter(x=>x.id!==activeListId);$("listDetailDialog").close();save();toast("List deleted")}}
 function openMembership(animeId){membershipMode="anime";membershipAnimeId=animeId;membershipListId=null;const anime=data.anime.find(a=>a.id===animeId);if(!anime)return;$("listMembershipTitle").textContent=`Lists · ${anime.title}`;$("listMembershipOptions").innerHTML=(data.lists||[]).map(l=>`<label class="list-check"><input type="checkbox" value="${l.id}" ${(l.animeIds||[]).includes(animeId)?"checked":""}><span>${esc(l.name)}</span></label>`).join("")||'<p class="list-empty">Create a list first.</p>';$("listMembershipDialog").showModal()}
 function openListMembers(listId){membershipMode="list";membershipListId=listId;membershipAnimeId=null;const list=data.lists.find(l=>l.id===listId);if(!list)return;$("listMembershipTitle").textContent=`Add anime · ${list.name}`;$("listMembershipOptions").innerHTML=data.anime.map(a=>`<label class="list-check"><input type="checkbox" value="${a.id}" ${(list.animeIds||[]).includes(a.id)?"checked":""}><span>${esc(a.title)}</span></label>`).join("")||'<p class="list-empty">Add anime to your library first.</p>';$("listMembershipDialog").showModal()}
-function render(){const arcs=allArcs(),done=arcs.filter(a=>a.status==="Completed").length,animeList=$("animeList"),query=($("animeSearch")?.value||"").trim().toLowerCase();$("animeCount").textContent=data.anime.length;$("arcCount").textContent=arcs.length;$("completedCount").textContent=done;
- const filtered=data.anime.filter(a=>a.title.toLowerCase().includes(query));animeList.innerHTML=filtered.map(a=>`<article class="anime-card"><div class="poster">${imageMarkup(a.coverImageId)}<div class="poster-shade"></div><span class="poster-tag">${esc(a.format)}</span><div class="poster-actions"><button class="round-action" data-gallery-kind="anime" data-anime="${a.id}" aria-label="Open ${esc(a.title)} gallery">▧</button></div></div><div class="anime-info"><h3 title="${esc(a.title)}">${esc(a.title)}</h3><div class="anime-meta"><span>${a.arcs.length} story arcs</span><span>${(a.imageIds||[]).length} photos</span></div><div class="anime-bottom"><span class="status ${statusForAnime(a)}">${statusForAnime(a)}</span><button class="small-btn" data-list-anime="${a.id}">＋ List</button><button class="small-btn" data-open="${a.id}">Arcs →</button></div></div></article>`).join("");$("emptyLibrary").classList.toggle("hidden",data.anime.length>0);$("noSearchResults").classList.toggle("hidden",!data.anime.length||filtered.length>0);
- const previous=$("animeSelect").value;$("animeSelect").innerHTML=data.anime.map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join("");if(data.anime.some(a=>a.id===previous))$("animeSelect").value=previous;else if(data.anime.length)$("animeSelect").value=data.anime[0].id;
- $("toggleArcFormBtn").classList.toggle("hidden",!data.anime.length);if(!data.anime.length){$("arcList").innerHTML="";$("emptyArcs").classList.remove("hidden");$("arcAnimeBanner").classList.add("hidden")}else renderArcs();
- const pct=arcs.length?Math.round(done/arcs.length*100):0;$("statsCompleted").textContent=done;$("completionPercent").textContent=pct;$("ringPercent").textContent=pct+"%";$("overallBar").style.width=pct+"%";$("progressRing").style.background=`conic-gradient(var(--accent) ${pct*3.6}deg,#333b4e 0deg)`;$("statusBreakdown").innerHTML=["Planned","Watching","Completed","Dropped"].map(s=>`<div><span>${s}</span><b>${arcs.filter(a=>a.status===s).length}</b></div>`).join("");$("statsAnime").textContent=data.anime.length;$("statsArcs").textContent=arcs.length;$("statsEpisodes").textContent=arcs.reduce((n,a)=>n+(+a.current||0),0);renderLists();hydrateImages()}
+function render(){
+ const arcs=allArcs();
+ const previous=$("animeSelect").value;
+ $("animeSelect").innerHTML=data.anime.map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join("");
+ if(data.anime.some(a=>a.id===previous))$("animeSelect").value=previous;
+ else if(data.anime.length)$("animeSelect").value=data.anime[0].id;
+ $("toggleArcFormBtn").classList.toggle("hidden",!data.anime.length);
+ if(!data.anime.length){$("arcList").innerHTML="";$("emptyArcs").classList.remove("hidden");$("arcAnimeBanner").classList.add("hidden");}
+ else if(appScreen==="arcs")renderArcs();
+ renderLists();
+ hydrateImages();
+}
 function renderArcs(){const a=selectedAnime();if(!a){$("arcList").innerHTML="";$("emptyArcs").classList.remove("hidden");$("arcAnimeBanner").classList.add("hidden");return}$("emptyArcs").classList.toggle("hidden",a.arcs.length>0);$("arcAnimeBanner").classList.remove("hidden");$("arcAnimeBanner").innerHTML=`${a.coverImageId?imageMarkup(a.coverImageId):'<div class="arc-banner-placeholder">✦</div>'}<div><strong>${esc(a.title)}</strong><small>${a.arcs.length} story arcs · ${(a.imageIds||[]).length} photos in anime gallery</small></div><button class="small-btn" data-gallery-kind="anime" data-anime="${a.id}">Anime gallery</button>`;
  $("arcList").innerHTML=a.arcs.map(x=>{const progress=Math.min(100,Math.max(0,(+x.current||0)/Math.max(1,x.end-x.start+1)*100));return `<article class="arc-card" data-arc="${x.id}"><div class="arc-cover">${imageMarkup(x.coverImageId)}<button class="round-action" style="position:absolute;right:6px;top:6px" data-gallery-kind="arc" data-anime="${a.id}" data-item="${x.id}" aria-label="Open arc gallery">▧</button></div><div class="arc-content"><div class="arc-title"><strong>${esc(x.name)}</strong><span class="status ${x.status}">${x.status}</span></div><div class="meta">Episodes ${x.start}–${x.end} · ${(x.imageIds||[]).length} photos</div><div class="bar"><span style="width:${progress}%"></span></div><div class="arc-controls"><label>Current episode<input data-field="current" type="number" min="0" max="${x.end}" value="${x.current}"></label><label>Status<select data-field="status">${["Planned","Watching","Completed","Dropped"].map(s=>`<option ${x.status===s?"selected":""}>${s}</option>`).join("")}</select></label><label>Rating (0–10)<input data-field="rating" type="number" min="0" max="10" step=".5" value="${x.rating||0}"></label></div><div class="arc-actions"><button class="small-btn" data-gallery-kind="arc" data-anime="${a.id}" data-item="${x.id}">▧ Gallery</button><button class="small-btn" data-delete="${x.id}">Delete arc</button></div></div></article>`}).join("");hydrateImages()}
 function showTab(tab, push=true){
  const arcs=tab==="arcs";
  $("myListsSection").classList.toggle("hidden",arcs);
- $("libraryPanel").classList.add("hidden");
- $("statsPanel").classList.add("hidden");
  $("arcsPanel").classList.toggle("hidden",!arcs);
- if(arcs){renderArcs();appScreen="arcs";if(push)history.pushState({animeArcScreen:"arcs",listId:activeListId,animeId:$("animeSelect").value},"");}
- else {appScreen="home";}
+ if(arcs){
+   if(!data.anime.length){toast("Add an anime first");return;}
+   renderArcs();appScreen="arcs";
+   if(push)history.pushState({animeArcScreen:"arcs",listId:activeListId,animeId:$("animeSelect").value},"");
+ }else{returnToHome();}
  window.scrollTo({top:0,behavior:"instant"});
 }
 function returnToHome(){
  if($("listDetailDialog").open)$("listDetailDialog").close();
- $("arcsPanel").classList.add("hidden");$("myListsSection").classList.remove("hidden");appScreen="home";window.scrollTo({top:0,behavior:"instant"});
+ $("arcsPanel").classList.add("hidden");
+ $("myListsSection").classList.remove("hidden");
+ appScreen="home";activeListId=null;
+ window.scrollTo({top:0,behavior:"instant"});
 }
 function handleAppBack(){
  if(appScreen==="arcs"){
-   $("arcsPanel").classList.add("hidden");
-   if(activeListId && data.lists.some(l=>l.id===activeListId)){appScreen="list";renderListDetail();if(!$("listDetailDialog").open)$("listDetailDialog").showModal();}
-   else returnToHome();
- }else if(appScreen==="list")returnToHome();
- else returnToHome();
+   if(history.state?.animeArcScreen==="arcs"){history.back();return;}
+   if(activeListId&&data.lists.some(l=>l.id===activeListId)){
+     $("arcsPanel").classList.add("hidden");appScreen="list";renderListDetail();
+     if(!$("listDetailDialog").open)$("listDetailDialog").showModal();
+   }else returnToHome();
+ }else if(appScreen==="list"){
+   if(history.state?.animeArcScreen==="list"){history.back();return;}
+   returnToHome();
+ }else returnToHome();
 }
 function openGallery(kind,animeId,itemId){galleryTarget={kind,animeId,itemId};const item=itemByTarget(),anime=data.anime.find(a=>a.id===animeId);if(!item)return;$("galleryEyebrow").textContent=kind==="anime"?"ANIME IMAGE COLLECTION":"STORY ARC IMAGE COLLECTION";$("galleryTitle").textContent=kind==="anime"?anime.title:item.name;renderGallery();$("galleryDialog").showModal()}
 async function renderGallery(){const item=itemByTarget();if(!item)return;const ids=item.imageIds||[];$("galleryEmpty").classList.toggle("hidden",ids.length>0);const grid=$("galleryGrid");grid.innerHTML=ids.map(id=>`<div class="gallery-item ${item.coverImageId===id?"cover":""}" data-gallery-image="${id}"><img data-image-id="${id}" alt="Gallery photo"><div class="gallery-tools"><button data-cover="${id}" title="Set as cover">★</button><button data-remove-image="${id}" title="Remove photo">×</button></div>${item.coverImageId===id?'<span class="cover-label">COVER</span>':''}</div>`).join("");hydrateImages()}
-$("backToListsBtn").onclick=()=>{if(history.state?.animeArcScreen)history.back();else handleAppBack()};
-history.replaceState({animeArcScreen:"home"},"");
-window.addEventListener("popstate",e=>{const state=e.state||{animeArcScreen:"home"};if(state.animeArcScreen==="list"){appScreen="list";activeListId=state.listId||activeListId;$("arcsPanel").classList.add("hidden");$("myListsSection").classList.add("hidden");if(activeListId&&data.lists.some(l=>l.id===activeListId)){renderListDetail();if(!$("listDetailDialog").open)$("listDetailDialog").showModal();}}
-else if(state.animeArcScreen==="arcs"){appScreen="arcs";$("listDetailDialog").close();$("myListsSection").classList.add("hidden");$("arcsPanel").classList.remove("hidden");if(state.animeId)$("animeSelect").value=state.animeId;renderArcs();}
-else {returnToHome();}});
-$("listDetailDialog").addEventListener("cancel",e=>{e.preventDefault();if(history.state?.animeArcScreen==="list")history.back();else handleAppBack()});
-$("listDetailDialog").querySelector(".list-back").onclick=()=>{if(history.state?.animeArcScreen==="list")history.back();else returnToHome()};
-$("addAnimeBtn").onclick=()=>$("animeDialog").showModal();$("emptyAddBtn").onclick=()=>$("animeDialog").showModal();document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$("backToListsBtn").onclick=()=>handleAppBack();
+history.replaceState({animeArcScreen:"home"},"",location.href);
+window.addEventListener("popstate",e=>{
+ const state=e.state||{animeArcScreen:"home"};
+ if(state.animeArcScreen==="list"){
+   $("arcsPanel").classList.add("hidden");$("myListsSection").classList.add("hidden");
+   activeListId=state.listId||activeListId;appScreen="list";
+   if(activeListId&&data.lists.some(l=>l.id===activeListId)){
+     renderListDetail();if(!$("listDetailDialog").open)$("listDetailDialog").showModal();
+   }else returnToHome();
+ }else if(state.animeArcScreen==="arcs"){
+   if($("listDetailDialog").open)$("listDetailDialog").close();
+   $("myListsSection").classList.add("hidden");$("arcsPanel").classList.remove("hidden");
+   if(state.animeId)$("animeSelect").value=state.animeId;
+   activeListId=state.listId||activeListId;appScreen="arcs";renderArcs();
+ }else returnToHome();
+});
+$("listDetailDialog").addEventListener("cancel",e=>{e.preventDefault();handleAppBack()});
+$("listDetailDialog").querySelector(".list-back").onclick=()=>handleAppBack();
+$("addAnimeBtn").onclick=()=>$("animeDialog").showModal();document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 $("animeForm").addEventListener("submit",async e=>{e.preventDefault();const a={id:uid(),title:$("animeTitle").value.trim(),format:$("animeFormat").value,status:"Planned",arcs:[],imageIds:[]};data.anime.push(a);const files=[...$("newAnimePhotos").files];$("animeDialog").close();$("animeTitle").value="";$("newAnimePhotos").value="";save();if(files.length)await addFiles(a,files);toast("Anime added to your library")});
-$("animeSelect").addEventListener("change",()=>{closeArcForm();renderArcs()});$("animeSearch").addEventListener("input",render);
+$("animeSelect").addEventListener("change",()=>{closeArcForm();renderArcs()});
 function closeArcForm(){$("arcForm").classList.add("hidden");$("toggleArcFormBtn").setAttribute("aria-expanded","false")}
 $("toggleArcFormBtn").addEventListener("click",()=>{const opening=$("arcForm").classList.contains("hidden");$("arcForm").classList.toggle("hidden",!opening);$("toggleArcFormBtn").setAttribute("aria-expanded",String(opening));if(opening){$("arcName").focus();$("arcForm").scrollIntoView({behavior:"smooth",block:"nearest"})}});
-$("animeList").addEventListener("click",e=>{const gallery=e.target.closest("[data-gallery-kind]");if(gallery){openGallery("anime",gallery.dataset.anime);return}const add=e.target.closest("[data-list-anime]");if(add){openMembership(add.dataset.listAnime);return}const b=e.target.closest("[data-open]");if(b){$("animeSelect").value=b.dataset.open;showTab("arcs")}});
 $("createListBtn").addEventListener("click",()=>{$("createListForm").classList.toggle("hidden");if(!$("createListForm").classList.contains("hidden"))$("newListName").focus()});
 $("createListForm").addEventListener("submit",e=>{e.preventDefault();const name=$("newListName").value.trim();if(!name)return;if(data.lists.some(l=>l.name.toLowerCase()===name.toLowerCase())){toast("A list with that name already exists");return}data.lists.push({id:uid(),name,animeIds:[],system:false,visibility:"Personal"});$("newListName").value="";$("createListForm").classList.add("hidden");save();toast("List created")});
 $("listsGrid").addEventListener("click",e=>{const card=e.target.closest("[data-open-list]");if(card)openListDetail(card.dataset.openList)});
@@ -99,5 +125,5 @@ $("galleryGrid").addEventListener("click",async e=>{const item=itemByTarget();if
 $("backupBtn").onclick=()=>$("backupDialog").showModal();
 $("exportBtn").onclick=async()=>{try{const images=await allImages(),backup={format:"anime-arc-tracker-backup-v2",data,images};const blob=new Blob([JSON.stringify(backup)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="anime-arc-tracker-full-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Full backup with gallery photos downloaded")}catch{toast("Backup could not be created")}};
 $("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const raw=JSON.parse(await f.text()),d=raw.data||raw;if(!Array.isArray(d.anime))throw Error();data=d;for(const rec of raw.images||[])await putImage(rec);save();$("backupDialog").close();toast("Backup restored with photos")}catch{alert("That backup file is not valid.")}e.target.value=""});
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",async()=>{try{const reg=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});reg.update();}catch(err){console.warn("Service worker update failed",err);}});
 render();

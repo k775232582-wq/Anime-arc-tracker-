@@ -116,3 +116,11 @@ body{font-family:'Outfit','DM Sans',system-ui,sans-serif}
 #arcsPanel{display:block}
 #arcsPanel.hidden{display:none!important}
 .list-detail-modal[open]{overscroll-behavior:contain;touch-action:pan-y}
+
+/* Version 9 — lists-first home and immersive list detail */
+.stats,.tabs,#libraryPanel,#statsPanel{display:none!important}
+.lists-section{margin-top:12px;padding-top:18px;border-top:0}
+.list-detail-modal{width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 22px);background:var(--bg);color:var(--text)}
+.list-detail-modal::backdrop{background:var(--bg)}
+.list-detail-modal .dialog-form{max-width:900px;margin:0 auto}
+@media(min-width:700px){.list-detail-modal{width:min(100%,980px);height:100dvh;margin-inline:auto}}

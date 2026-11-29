@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d14"><meta name="description" content="A visual anime library and story arc tracker.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0b0d14"><meta name="app-version" content="9.0"><meta name="description" content="A visual anime library and story arc tracker.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=9">
 <title>Anime Arc Tracker</title>
 </head>
 <body>
@@ -12,21 +12,11 @@
   <button id="backupBtn" class="icon-btn" aria-label="Backup and restore" title="Backup and restore">⇧</button>
 </header>
 <main id="top">
-  <section class="stats" aria-label="Your library statistics"><article><span class="stat-icon">▣</span><strong id="animeCount">0</strong><small>ANIME</small></article><article><span class="stat-icon">⌁</span><strong id="arcCount">0</strong><small>STORY ARCS</small></article><article><span class="stat-icon">✓</span><strong id="completedCount">0</strong><small>COMPLETED</small></article></section>
-
   <section id="myListsSection" class="lists-section">
-    <div class="section-head"><div><div class="eyebrow">YOUR PERSONAL COLLECTIONS</div><h2>My Lists <span id="listCount" class="list-count">0</span></h2></div><div class="list-head-actions"><button id="addAnimeBtn" class="list-add-anime" type="button">＋ Add anime</button><button id="createListBtn" class="list-create-icon" aria-label="Create a list" title="Create a list">＋</button></div></div>
+    <div class="section-head"><div><div class="eyebrow">YOUR PERSONAL COLLECTIONS</div><h2>My Lists <span id="listCount" class="list-count">0</span></h2></div><div class="list-head-actions"><button id="addAnimeBtn" class="list-add-anime" type="button">＋ Add title</button><button id="createListBtn" class="list-create-icon" aria-label="Create a list" title="Create a list">＋</button></div></div>
     <form id="createListForm" class="list-create-form hidden"><label>List name<input id="newListName" maxlength="40" required placeholder="e.g. Action anime"></label><button class="primary" type="submit">Create list</button></form>
     <div id="listsGrid" class="lists-grid"></div>
-    <p id="emptyLists" class="empty-note hidden">No lists yet. Create your first list with +, then add anime using Add anime.</p>
-  </section>
-
-  <section id="libraryPanel" class="panel hidden">
-    <div class="section-head"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Anime library</h2></div><button id="legacyAddAnimeBtn" class="primary">＋ Add anime</button></div>
-    <label class="search-wrap"><span>⌕</span><input id="animeSearch" type="search" placeholder="Search your anime library…" autocomplete="off"></label>
-    <div id="animeList" class="anime-grid"></div>
-    <div id="emptyLibrary" class="empty hidden"><div class="empty-symbol">✦</div><h3>Your collection starts here</h3><p>Add an anime, then give it a poster and build its story arc timeline.</p><button class="primary" id="emptyAddBtn">＋ Add your first anime</button></div>
-    <p id="noSearchResults" class="empty-note hidden">No anime match your search.</p>
+    <p id="emptyLists" class="empty-note hidden">No lists yet. Tap + to create your first list, then open it and tap Add Titles.</p>
   </section>
 
   <section id="arcsPanel" class="panel hidden">
@@ -44,7 +34,7 @@
     </form>
   </section>
 
-  <section id="statsPanel" class="panel hidden"><div class="section-head"><div><div class="eyebrow">YOUR PROGRESS</div><h2>Insights</h2></div></div><div class="progress-card"><div class="progress-top"><div><small>ARC COMPLETION</small><div class="big-number"><span id="completionPercent">0</span><small>%</small></div></div><div class="progress-ring" id="progressRing"><span id="ringPercent">0%</span></div></div><div class="bar"><span id="overallBar"></span></div><div id="statusBreakdown" class="breakdown"></div></div><div class="insight-grid"><article><strong id="statsAnime">0</strong><span>Anime collected</span></article><article><strong id="statsArcs">0</strong><span>Arcs created</span></article><article><strong id="statsEpisodes">0</strong><span>Episodes watched</span></article></div></section>
+
 </main>
 <footer><span class="footer-mark">A✦</span><b>ANIME ARC TRACKER</b><span>YOUR COLLECTION · YOUR PROGRESS</span></footer>
 
@@ -63,5 +53,5 @@
 </div></dialog>
 <dialog id="listMembershipDialog" class="modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow">ORGANIZE YOUR ANIME</div><h2 id="listMembershipTitle">Add to lists</h2></div><button type="button" class="close" data-close="listMembershipDialog">×</button></div><p class="muted">Choose every list this anime should appear in.</p><div id="listMembershipOptions" class="list-membership-options"></div><button id="saveListMembership" class="primary wide" type="button">Save lists</button></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+<script src="app.js?v=9"></script>
 </body></html>
