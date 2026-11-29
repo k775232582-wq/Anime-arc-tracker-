@@ -150,3 +150,32 @@ body{font-family:'Outfit','DM Sans',system-ui,sans-serif}
 .favorite-card small{font-size:.72rem;color:var(--muted);line-height:1.3}
 @media(min-width:650px){.favorites-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:390px){.favorites-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Version 12 — watchlist-first dashboard, custom list covers and title detail actions */
+.brand small{font-size:10px;letter-spacing:2px}
+.watch-summary-head .eyebrow{font-size:11px}
+.watch-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.watch-summary-grid article strong{white-space:normal;overflow:visible;text-overflow:clip;font-size:clamp(15px,4.5vw,23px);line-height:1.12;overflow-wrap:anywhere}
+.screen-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.screen-nav button{font-size:11px;padding:11px 4px}
+.list-create-form{flex-wrap:wrap;align-items:stretch}
+.list-create-form label:first-child{flex:1 1 100%}
+.list-cover-upload{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:11px;flex:1 1 100%}
+.list-cover-upload input{font-size:11px;max-width:100%;padding:8px;background:#0d111b;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.list-cover-wrap{position:relative;width:min(180px,100%)}
+.list-cover-wrap .list-detail-cover{width:100%}
+.change-list-cover{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#101522eF;border:1px solid #ffffff30;color:#fff;z-index:4;cursor:pointer}
+.change-list-cover input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.list-thumb.custom-list-cover{inset:0!important;width:100%!important;height:100%!important;transform:none!important;border-radius:10px}
+.list-thumb.custom-list-cover img{width:100%;height:100%;object-fit:cover}
+.ranked-reorder{display:none}
+.list-detail-items.edit-mode .ranked-reorder{display:flex}
+.ranked-poster{display:block;width:100%;padding:0;border:0;background:transparent;text-align:inherit}
+.ranked-title{display:block;width:100%;border:0;background:transparent;color:var(--text);text-align:left}
+.ranked-anime-row .rank-row-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:transparent;color:var(--text);text-align:left}
+.anime-detail-preview{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin:12px 0 20px}
+.anime-detail-preview>div:first-child img,.anime-detail-preview>div:first-child .poster-placeholder{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.anime-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.anime-detail-actions button{min-height:46px}
+.favorite-card small{display:none!important}
+@media(max-width:390px){.watch-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.screen-nav button{font-size:10px}.list-create-form .primary{flex:1}}
