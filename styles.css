@@ -252,3 +252,14 @@ body{font-family:'Outfit','DM Sans',system-ui,sans-serif}
 .anime-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .anime-detail-actions #deleteAnimeBtn{grid-column:1/-1}
 .list-reorder button{touch-action:manipulation}
+
+/* V17: dedicated watchlist and edit actions */
+.screen-nav{overflow-x:auto}
+.screen-nav button{white-space:nowrap}
+.list-detail-top-actions{display:flex;align-items:center;gap:14px}
+.list-detail-top .list-rename{font-size:22px}
+.arc-detail-actions .danger{border:1px solid rgba(235,88,105,.38);background:rgba(235,88,105,.12);color:#ff8998}
+.arc-detail-actions button{min-height:42px}
+.anime-detail-actions #animeRenameBtn{grid-column:1/-1}
+#watchlistSection .section-head{margin-bottom:16px}
+@media(max-width:420px){.screen-nav{gap:4px}.screen-nav button{padding:10px 9px;font-size:10px}}
