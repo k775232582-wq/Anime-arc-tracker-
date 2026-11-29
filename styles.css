@@ -375,3 +375,10 @@ button:active{transition-duration:.08s}
 .profile-trigger img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
 .header-profile-name{display:block;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.1px}
 @media(max-width:420px){.topbar{padding-inline:13px}.brand{gap:8px}.brand-mark{width:36px;height:36px}.brand b{font-size:11px}.brand small{font-size:7px;letter-spacing:1.5px}.header-profile{gap:6px;max-width:132px}.profile-trigger{width:43px;height:43px;flex-basis:43px}.header-profile-name{max-width:78px;font-size:10px}.topbar-actions{gap:7px}.icon-btn{width:38px;height:38px}}
+
+/* V23: profile identity lives in the My Watching Journey header */
+.watch-summary-head{min-height:48px;margin-bottom:12px}
+.summary-profile{max-width:58%;gap:9px}
+.summary-profile .profile-trigger{width:42px;height:42px;flex-basis:42px}
+.summary-profile .header-profile-name{max-width:clamp(76px,22vw,180px);font-size:12px}
+@media(max-width:420px){.watch-summary-head{align-items:center}.summary-profile{max-width:55%;gap:7px}.summary-profile .profile-trigger{width:38px;height:38px;flex-basis:38px}.summary-profile .header-profile-name{max-width:clamp(64px,20vw,112px);font-size:10px}.watch-summary{margin-top:14px}}
