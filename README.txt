@@ -84,7 +84,7 @@ VERSION 22 UPDATES
 - Profile photo and display name refresh automatically after saving profile changes.
 
 
-V23 update:
+V24 update:
 - Moved the editable profile photo and display name into the right side of the MY WATCHING JOURNEY summary header.
 - The profile button still opens the profile editor; saving a new name or photo refreshes this dashboard identity.
 - The top bar now keeps the brand and backup action uncluttered.

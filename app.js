@@ -159,16 +159,10 @@ function rewatchAnime(animeId){const a=data.anime.find(x=>x.id===animeId);if(!a)
 function rewatchArc(arcId){const a=selectedAnime(),x=a?.arcs.find(v=>v.id===arcId);if(!x)return;x.watchCount=Math.max(1,Number(x.watchCount)||0)+1;x.current=0;x.status="Planned";save();toast(`${x.name}: rewatch ${x.watchCount} started`)}
 
 function profileStats(){
- const watched=data.anime.filter(a=>animeFullyCompleted(a)).length;
- const lists=(data.lists||[]).length;
- const episodes=data.anime.filter(a=>a.format!=="Movie").reduce((n,a)=>n+watchedCount(a),0);
  const profile=data.profile||{};
  $("profileNameDisplay").textContent=profile.name||"My Profile";
  $("profileHandleDisplay").textContent=profile.handle||"@myanime";
  $("profileAvatarDisplay").innerHTML=profile.avatar?`<img src="${profile.avatar}" alt="Profile photo">`:"<span>✦</span>";$("profileAvatarMini").innerHTML=profile.avatar?`<img src="${profile.avatar}" alt="">`:"✦";$("headerProfileName").textContent=profile.name||"My Profile";
- $("profileWatchedStat").textContent=watched;
- $("profileEpisodeStat").textContent=episodes;
- $("profileListsStat").textContent=lists;
  $("profileNameInput").value=profile.name||"";
  $("profileHandleInput").value=profile.handle||"";
 }

@@ -382,3 +382,18 @@ button:active{transition-duration:.08s}
 .summary-profile .profile-trigger{width:42px;height:42px;flex-basis:42px}
 .summary-profile .header-profile-name{max-width:clamp(76px,22vw,180px);font-size:12px}
 @media(max-width:420px){.watch-summary-head{align-items:center}.summary-profile{max-width:55%;gap:7px}.summary-profile .profile-trigger{width:38px;height:38px;flex-basis:38px}.summary-profile .header-profile-name{max-width:clamp(64px,20vw,112px);font-size:10px}.watch-summary{margin-top:14px}}
+
+
+/* V24: profile header spacing and immersive anime detail screen */
+.watch-summary-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;min-width:0}
+.watch-summary-head>.eyebrow{min-width:0;white-space:normal;line-height:1.35;letter-spacing:1.5px}
+.summary-profile{display:flex;align-items:center;justify-content:flex-end;min-width:0;max-width:100%;gap:8px}
+.summary-profile .profile-trigger{width:40px;height:40px;flex:0 0 40px}
+.summary-profile .header-profile-name{max-width:clamp(70px,25vw,170px);font-size:12px;white-space:nowrap}
+.anime-detail-modal[open]{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 24px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text)}
+.anime-detail-modal::backdrop{background:var(--bg)}
+.anime-detail-modal .dialog-form{width:100%;max-width:760px;min-height:100%;margin:0 auto;align-content:start;display:flex;flex-direction:column;justify-content:flex-start}
+.anime-detail-modal .anime-detail-preview{grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:18px;margin:22px 0 28px}
+.anime-detail-modal .anime-detail-preview>div:first-child img,.anime-detail-modal .anime-detail-preview>div:first-child .poster-placeholder{max-height:270px}
+.anime-detail-modal .anime-detail-actions{margin-top:18px}
+@media(max-width:420px){.watch-summary-head{column-gap:7px}.watch-summary-head>.eyebrow{font-size:10px;letter-spacing:1.2px}.summary-profile{gap:6px}.summary-profile .profile-trigger{width:36px;height:36px;flex-basis:36px}.summary-profile .header-profile-name{max-width:clamp(65px,25vw,105px);font-size:10px}.anime-detail-modal[open]{padding-inline:16px}.anime-detail-modal .anime-detail-preview{grid-template-columns:112px minmax(0,1fr);gap:14px}.anime-detail-modal .anime-detail-preview>div:first-child img,.anime-detail-modal .anime-detail-preview>div:first-child .poster-placeholder{max-height:190px}}

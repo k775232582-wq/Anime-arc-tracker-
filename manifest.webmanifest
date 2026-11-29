@@ -1,18 +1,24 @@
 {
   "name": "ARCTRACKER",
   "short_name": "ARCTRACKER",
-  "description": "ARCTRACKER — anime collection, story arcs and watch progress.",
+  "description": "ARCTRACKER \u2014 anime collection, story arcs and watch progress.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#10141c",
-  "theme_color": "#151923",
+  "background_color": "#17191c",
+  "theme_color": "#17191c",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ],
-  "version": "18"
+  "version": "24"
 }
