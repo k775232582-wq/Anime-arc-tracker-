@@ -33,3 +33,52 @@
 .list-card-body{padding:2px 0 14px 88px;border-top:1px solid #ffffff08}
 .list-member{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #ffffff0b}.list-member-cover{width:34px;height:44px;flex:none;border-radius:6px;overflow:hidden;background:var(--surface3);display:grid;place-items:center;color:var(--accent)}.list-member-cover img{width:100%;height:100%;object-fit:cover}.list-member-name{flex:1;min-width:0;font-size:12px;font-weight:600}.list-empty{font-size:11px;line-height:1.5;color:var(--muted);padding:10px 0}.list-row-actions{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.list-delete{border:0;background:transparent;color:#d18b9a;font-size:11px;padding:8px}.list-membership-options{display:grid;gap:8px}.list-check{display:flex;align-items:center;gap:10px;margin:0;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.list-check input{width:18px;height:18px;accent-color:var(--accent)}.list-check span{font-size:13px;color:var(--text)}
 @media(min-width:620px){.lists-grid{grid-template-columns:1fr 1fr;column-gap:24px}.list-card summary{min-height:92px}}
+
+/* Version 6 — profile-style custom lists with ranked anime posters */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+body{font-family:'Outfit','DM Sans',system-ui,sans-serif}
+.list-card{width:100%;text-align:left;color:var(--text);font:inherit;display:flex;align-items:center;gap:14px;padding:15px 2px;min-height:98px;cursor:pointer;background:transparent;border:0;border-bottom:1px solid #ffffff12;border-radius:0}
+.list-card:active{background:#ffffff08}.list-card .list-summary-text strong{font-family:'Outfit','Space Grotesk',sans-serif;font-size:17px;font-weight:600}
+.list-card .list-summary-text small{font-family:'Outfit',sans-serif;font-size:12px}
+.list-detail-modal{width:min(96%,680px);padding:18px 16px 22px;border-radius:18px}
+.list-detail-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+.list-detail-top .close{background:transparent;border:0;color:#f5f5fb;width:34px;height:34px;font-size:30px;line-height:1}
+.list-detail-top .list-back{font-size:36px;text-align:left}
+.list-detail-top .list-edit{font-size:25px}
+.list-detail-profile{display:grid;grid-template-columns: minmax(110px,180px) 1fr;gap:16px;align-items:center}
+.list-detail-cover{height:180px;max-width:180px;width:100%;position:relative;border-radius:12px;overflow:hidden;background:var(--surface2)}
+.list-detail-cover .list-thumb{width:58%;height:100%;border-radius:0;border:0;box-shadow:none}
+.list-detail-cover .list-thumb:nth-child(1){left:0;z-index:3;transform:none}
+.list-detail-cover .list-thumb:nth-child(2){left:40%;z-index:2;transform:none}
+.list-detail-cover .list-thumb:nth-child(3){left:68%;z-index:1;transform:none;width:32%}
+.list-detail-cover .list-thumb img{width:100%;height:100%;object-fit:cover}
+.list-detail-info{min-width:0}.list-detail-info h2{font:700 22px 'Outfit','Space Grotesk',sans-serif;margin:0 0 12px;overflow-wrap:anywhere}
+.list-owner{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;margin-bottom:12px}
+.owner-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#a78bfa,#354e7d);color:white;font-weight:700}
+.list-privacy-line{display:flex;gap:14px;color:#929bb6;font-size:13px}.list-privacy-line b{color:var(--text)}
+.list-detail-actions{display:grid;grid-template-columns:1fr 50px;gap:10px;margin:22px 0 28px}
+.list-detail-actions .primary{margin:0;min-height:48px;font-weight:700}
+.list-more-button{border:0;border-radius:11px;background:var(--surface2);color:var(--text);font-size:19px;letter-spacing:2px}
+.list-detail-toolbar{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:17px;margin-bottom:13px;color:var(--muted);font-size:13px}
+.list-detail-toolbar>div{display:flex;gap:5px}
+.view-toggle{border:0;background:transparent;color:#8993ad;border-radius:7px;width:38px;height:34px;font-size:23px}
+.view-toggle.active{background:#a78bfa20;color:#eee9ff}
+.list-detail-items.grid-view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ranked-anime-card{min-width:0;position:relative;background:#101522;overflow:hidden}
+.ranked-poster{position:relative;aspect-ratio:0.72;overflow:hidden;background:var(--surface2)}
+.ranked-poster>img{width:100%;height:100%;object-fit:cover;display:block}
+.ranked-poster .poster-placeholder{height:100%;width:100%;display:grid;place-items:center}
+.rank-badge{position:absolute;right:5px;bottom:5px;z-index:2;min-width:25px;height:27px;padding:0 6px;display:grid;place-items:center;border-radius:6px 0 0 0;background:#0a0c17eF;color:#f5f2ff;font:700 14px 'Outfit',sans-serif;box-shadow:0 2px 8px #0007}
+.ranked-title{font-size:11px;font-weight:600;line-height:1.3;padding:7px 6px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ranked-reorder{display:flex;justify-content:flex-end;gap:3px;padding:3px 5px 6px}
+.ranked-reorder button{width:25px;height:24px;border:1px solid #ffffff14;border-radius:6px;background:#1a2030;color:#d9d4ee;font-size:13px}
+.ranked-reorder button:disabled{opacity:.25}
+.list-detail-items.rows-view{display:grid;gap:0}
+.ranked-anime-row{display:flex;align-items:center;gap:10px;min-height:70px;border-bottom:1px solid #ffffff12;padding:8px 2px;position:relative}
+.ranked-anime-row .rank-badge{position:static;flex:none;border-radius:6px;width:28px;height:28px}
+.rank-row-cover{width:42px;height:55px;flex:none;border-radius:5px;overflow:hidden;background:var(--surface2);display:grid;place-items:center}
+.rank-row-cover img{width:100%;height:100%;object-fit:cover}
+.ranked-anime-row>strong{font-size:13px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ranked-anime-row .ranked-reorder{padding:0}
+@media(min-width:520px){.list-detail-items.grid-view{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.list-detail-profile{grid-template-columns:180px 1fr}.list-detail-cover{height:180px}}
+@media(max-width:380px){.list-detail-modal{padding:14px 10px}.list-detail-cover{height:145px}.list-detail-profile{grid-template-columns:112px 1fr;gap:12px}.list-detail-info h2{font-size:19px}.list-detail-items.grid-view{grid-template-columns:repeat(3,minmax(0,1fr))}.ranked-title{font-size:10px}}

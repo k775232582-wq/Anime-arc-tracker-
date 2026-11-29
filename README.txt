@@ -31,3 +31,13 @@ VERSION 5 LISTS
 - Expand a list to add or remove anime.
 - Existing local data format and storage key are preserved.
 - List visibility is shown as Personal; lists are stored locally and are not publicly shared.
+
+
+VERSION 6 — PROFILE-STYLE CUSTOM LISTS
+- My Lists is placed immediately after the anime library section on the dashboard.
+- Create multiple custom lists from the + control.
+- Open a list to see a profile-style detail page with a collage cover, owner label, title count, Add Titles action, and grid/list view toggle.
+- Every anime in a list receives a numbered rank badge based on its position.
+- Use the up/down controls to reorder anime and change their rank.
+- Rename a list using the edit icon. Use the three-dot menu to move a list up/down or delete it.
+- Existing anime, arcs, and galleries continue using the same local storage key and IndexedDB image store. Export a backup before replacing files.
