@@ -191,3 +191,16 @@ body{font-family:'Outfit','DM Sans',system-ui,sans-serif}
 .favorite-reorder button:disabled{opacity:.3}
 .list-head-actions{margin-left:auto}
 @media(max-width:390px){.watching-card{grid-template-columns:76px minmax(0,1fr)}.watching-poster{height:105px}.watching-info>small{font-size:9px}}
+
+/* Version 14: long-press ordering and rewatch tracking */
+.list-card-shell{display:flex;align-items:center;gap:8px;border-bottom:1px solid #ffffff12;min-width:0}
+.list-card-shell .list-card{flex:1;min-width:0;border-bottom:0}
+.list-reorder{display:flex;gap:5px;flex:none;padding-right:4px}
+.list-reorder button,.ranked-reorder button{min-width:34px;min-height:34px;border:1px solid #ffffff18;border-radius:9px;background:#202438;color:#e7ddff;font-size:17px}
+.list-reorder button:disabled{opacity:.25}
+.list-card-shell.reorder-active .list-more{display:none}
+.list-card,.ranked-anime-card,.ranked-anime-row{-webkit-touch-callout:none;touch-action:pan-y}
+.arc-rewatch-row,.anime-rewatch-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.arc-rewatch-row span,.anime-rewatch-row strong{font-size:13px;color:var(--muted);font-weight:600}
+.anime-rewatch-row{margin:14px 0 4px}
+.anime-detail-actions{margin-top:10px}

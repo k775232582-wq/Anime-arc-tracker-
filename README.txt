@@ -48,3 +48,9 @@ VERSION 13 UPDATE
 - Movies use runtime and watched minutes instead of episode totals. Movie minutes count toward total watch time.
 - Favourites can be ranked and reordered independently for anime and story arcs.
 - App title and installed app name use ARCTRACKER.
+
+VERSION 14 UPDATES
+- Movies no longer show a Story arcs action in the title details dialog.
+- Long-press a list or a title inside a list to reveal reorder controls.
+- Removed custom list-cover upload/change controls; list covers are generated from member anime artwork.
+- Added separate anime and story-arc rewatch counts. Rewatch starts a new progress pass while preserving the total watch count.
