@@ -22,3 +22,12 @@ DATA
 - Use Backup & Restore regularly. The full backup includes gallery photos.
 
 This is a Progressive Web App (PWA), not a compiled APK.
+
+
+VERSION 5 LISTS
+- Profile-style My Lists section appears directly below the anime library.
+- List rows use artwork from included anime as a layered cover collage.
+- All / My Lists filters and a compact create-list button.
+- Expand a list to add or remove anime.
+- Existing local data format and storage key are preserved.
+- List visibility is shown as Personal; lists are stored locally and are not publicly shared.

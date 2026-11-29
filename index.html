@@ -24,6 +24,14 @@
     <p id="noSearchResults" class="empty-note hidden">No anime match your search.</p>
   </section>
 
+  <section id="myListsSection" class="lists-section">
+    <div class="section-head"><div><div class="eyebrow">YOUR PERSONAL COLLECTIONS</div><h2>My Lists <span id="listCount" class="list-count">0</span></h2></div><button id="createListBtn" class="list-create-icon" aria-label="Create a list" title="Create a list">＋</button></div>
+    <div class="list-filter-row" role="tablist" aria-label="Filter lists"><button class="list-filter active" data-list-filter="all" type="button">All</button><button class="list-filter" data-list-filter="mine" type="button">My Lists</button></div>
+    <form id="createListForm" class="list-create-form hidden"><label>List name<input id="newListName" maxlength="40" required placeholder="e.g. Action anime"></label><button class="primary" type="submit">Create list</button></form>
+    <div id="listsGrid" class="lists-grid"></div>
+    <p id="emptyLists" class="empty-note hidden">No lists yet. Tap + to create your first list, then add anime from your library.</p>
+  </section>
+
   <section id="arcsPanel" class="panel hidden">
     <div class="section-head"><div><div class="eyebrow">FOLLOW THE STORY</div><h2>Story arcs</h2></div><button id="toggleArcFormBtn" class="add-arc-icon" type="button" aria-label="Add a story arc" title="Add a story arc" aria-expanded="false">+</button></div>
     <label class="select-wrap">Choose anime<select id="animeSelect"></select></label>
@@ -48,6 +56,7 @@
 <dialog id="galleryDialog" class="modal gallery-modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow" id="galleryEyebrow">IMAGE COLLECTION</div><h2 id="galleryTitle">Gallery</h2></div><button type="button" class="close" data-close="galleryDialog">×</button></div><p class="gallery-help">Add multiple photos. Choose one as the cover image; all photos stay in this item's gallery.</p><label class="gallery-upload">＋ Add photos from device<input id="galleryUpload" type="file" accept="image/*" multiple></label><div id="galleryGrid" class="gallery-grid"></div><p id="galleryEmpty" class="empty-note">No photos yet. Add images from your phone.</p></div></dialog>
 
 <dialog id="backupDialog" class="modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow">KEEP YOUR COLLECTION SAFE</div><h2>Backup & restore</h2></div><button type="button" class="close" data-close="backupDialog">×</button></div><p class="muted">Your anime records and gallery photos are stored on this device. Export a backup regularly, especially before changing phones or clearing browser data.</p><button type="button" id="exportBtn" class="primary wide">↓ Download full backup</button><label class="file-label">Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label></div></dialog>
+<dialog id="listMembershipDialog" class="modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow">ORGANIZE YOUR ANIME</div><h2 id="listMembershipTitle">Add to lists</h2></div><button type="button" class="close" data-close="listMembershipDialog">×</button></div><p class="muted">Choose every list this anime should appear in.</p><div id="listMembershipOptions" class="list-membership-options"></div><button id="saveListMembership" class="primary wide" type="button">Save lists</button></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body></html>
