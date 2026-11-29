@@ -243,3 +243,12 @@ body{font-family:'Outfit','DM Sans',system-ui,sans-serif}
 .arc-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .arc-detail-actions button{flex:1;min-width:100px}
 @media(max-width:420px){.arc-detail-shell{padding:16px}.arc-episode-row{grid-template-columns:auto minmax(0,1fr);gap:5px}.episode-state{grid-column:2;grid-row:2}.episode-duration{grid-column:2}.arc-detail-poster{width:78px;height:108px;flex-basis:78px}}
+
+/* V16 refinements */
+.list-head-actions{display:flex;align-items:center;gap:9px}
+.list-reorder-toggle.active{background:var(--accent-soft);border-color:var(--accent)}
+.danger{background:rgba(235,88,105,.12)!important;border:1px solid rgba(235,88,105,.38)!important;color:#ff8998!important}
+#deleteAnimeBtn{margin-top:4px}
+.anime-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.anime-detail-actions #deleteAnimeBtn{grid-column:1/-1}
+.list-reorder button{touch-action:manipulation}

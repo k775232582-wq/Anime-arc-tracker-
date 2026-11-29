@@ -1,7 +1,7 @@
 {
   "name": "ARCTRACKER",
   "short_name": "ARCTRACKER",
-  "description": "Track anime by story arcs.",
+  "description": "My anime universe — titles, story arcs and watch progress.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#10141c",
