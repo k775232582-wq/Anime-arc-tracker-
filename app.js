@@ -2,7 +2,7 @@ const KEY="animeArcTracker.v1", DB_NAME="animeArcTrackerImages", STORE="images";
 let data=load(), galleryTarget=null, dbPromise=null, membershipAnimeId=null, membershipListId=null, membershipMode="anime", activeListId=null, listViewMode="grid", appScreen="home", historyReady=false;
 const $=id=>document.getElementById(id);
 function defaultLists(){return []}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.anime)){d.anime.forEach(a=>{a.arcs||=[];a.imageIds||=[];a.arcs.forEach(x=>x.imageIds||=[])});if(!Array.isArray(d.lists))d.lists=defaultLists();d.lists.forEach(l=>{l.animeIds||=[]});return d}}catch{}return{anime:[],lists:defaultLists()}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.anime)){d.anime.forEach(a=>{a.arcs||=[];a.imageIds||=[];a.totalEpisodes=Number(a.totalEpisodes)||0;a.arcs.forEach(x=>{x.imageIds||=[];let current=Math.max(0,Number(x.current)||0);const len=Math.max(1,(+x.end||1)-(+x.start||1)+1);if(!d.progressModelVersion){if(x.status==="Completed")current=len;else if((+x.start||1)>1)current=current>=(+x.start||1)?Math.min(len,current-(+x.start||1)+1):0;}x.current=Math.min(len,current)})});if(!Array.isArray(d.lists))d.lists=defaultLists();d.lists.forEach(l=>{l.animeIds||=[]});d.progressModelVersion=2;return d}}catch{}return{anime:[],lists:defaultLists(),progressModelVersion:2}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{toast("Storage is full. Remove some photos or export a backup.") }render()}
 function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2600)}
@@ -17,7 +17,13 @@ async function addFiles(item,files){const chosen=[...files].filter(f=>f.type.sta
 function selectedAnime(){return data.anime.find(a=>a.id===$("animeSelect").value)}
 function allArcs(){return data.anime.flatMap(a=>a.arcs||[])}
 function itemByTarget(){if(!galleryTarget)return null;const a=data.anime.find(x=>x.id===galleryTarget.animeId);return galleryTarget.kind==="anime"?a:a?.arcs.find(x=>x.id===galleryTarget.itemId)}
-function statusForAnime(a){const arcs=a.arcs||[];if(!arcs.length)return"Planned";if(arcs.every(x=>x.status==="Completed"))return"Completed";if(arcs.some(x=>x.status==="Watching"))return"Watching";if(arcs.every(x=>x.status==="Dropped"))return"Dropped";return"Planned"}
+function watchedEpisodeNumbers(a){const watched=new Set();(a.arcs||[]).forEach(x=>{const len=Math.max(0,(+x.end||0)-(+x.start||1)+1);const count=x.status==="Completed"?len:Math.min(len,Math.max(0,+x.current||0));for(let i=0;i<count;i++)watched.add((+x.start||1)+i)});return watched}
+function watchedCount(a){return watchedEpisodeNumbers(a).size}
+function animeFullyCompleted(a){return Number(a.totalEpisodes)>0&&watchedCount(a)>=Number(a.totalEpisodes)}
+function statusForAnime(a){if(animeFullyCompleted(a))return"Completed";const arcs=a.arcs||[];if(arcs.some(x=>x.status==="Watching"||(+x.current||0)>0))return"Watching";if(arcs.length&&arcs.every(x=>x.status==="Dropped"))return"Dropped";return"Planned"}
+function formatWatchTime(episodes){const mins=episodes*20,h=Math.floor(mins/60),m=mins%60;return h?`${h}h${m?` ${m}m`:""}`:`${m}m`}
+function updateSummary(){const arcs=allArcs(),completedArcs=arcs.filter(x=>x.status==="Completed").length,completedAnime=data.anime.filter(animeFullyCompleted).length,episodes=data.anime.reduce((n,a)=>n+watchedCount(a),0);$("summaryArcs").textContent=completedArcs;$("summaryAnime").textContent=completedAnime;$("summaryEpisodes").textContent=episodes;$("summaryHours").textContent=formatWatchTime(episodes)}
+function renderCurrentlyWatching(){const active=data.anime.filter(a=>!animeFullyCompleted(a)&&((a.arcs||[]).some(x=>x.status==="Watching"||(+x.current||0)>0)));$("watchingEmpty").classList.toggle("hidden",active.length>0);$("watchingGrid").innerHTML=active.map(a=>{const watched=watchedCount(a),total=Number(a.totalEpisodes)||0,pct=total?Math.min(100,watched/total*100):0;return `<article class="watching-card"><div class="watching-poster">${a.coverImageId?imageMarkup(a.coverImageId):`<div class="poster-placeholder">${esc(a.title.slice(0,1))}</div>`}</div><div class="watching-info"><strong>${esc(a.title)}</strong><small>${watched} / ${total||"?"} episodes watched · ${formatWatchTime(watched)}</small><div class="bar"><span style="width:${pct}%"></span></div><button type="button" class="small-btn" data-watch-open="${a.id}">Continue watching</button></div></article>`}).join("");hydrateImages()}
 function imageMarkup(id,cls=""){return id?`<img class="${cls}" data-image-id="${esc(id)}" alt="Artwork">`:`<div class="poster-placeholder ${cls}">✦<small>ADD ARTWORK</small></div>`}
 function hydrateImages(){document.querySelectorAll("img[data-image-id]").forEach(async img=>{try{const rec=await getImage(img.dataset.imageId);if(rec&&img.isConnected)img.src=rec.src}catch{}})}
 function listMembers(list){return (list?.animeIds||[]).map(id=>data.anime.find(a=>a.id===id)).filter(Boolean)}
@@ -49,14 +55,17 @@ function render(){
  if(!data.anime.length){$("arcList").innerHTML="";$("emptyArcs").classList.remove("hidden");$("arcAnimeBanner").classList.add("hidden");}
  else if(appScreen==="arcs")renderArcs();
  renderLists();
+ updateSummary();renderCurrentlyWatching();
  hydrateImages();
 }
-function renderArcs(){const a=selectedAnime();if(!a){$("arcList").innerHTML="";$("emptyArcs").classList.remove("hidden");$("arcAnimeBanner").classList.add("hidden");return}$("emptyArcs").classList.toggle("hidden",a.arcs.length>0);$("arcAnimeBanner").classList.remove("hidden");$("arcAnimeBanner").innerHTML=`${a.coverImageId?imageMarkup(a.coverImageId):'<div class="arc-banner-placeholder">✦</div>'}<div><strong>${esc(a.title)}</strong><small>${a.arcs.length} story arcs · ${(a.imageIds||[]).length} photos in anime gallery</small></div><button class="small-btn" data-gallery-kind="anime" data-anime="${a.id}">Anime gallery</button>`;
- $("arcList").innerHTML=a.arcs.map(x=>{const progress=Math.min(100,Math.max(0,(+x.current||0)/Math.max(1,x.end-x.start+1)*100));return `<article class="arc-card" data-arc="${x.id}"><div class="arc-cover">${imageMarkup(x.coverImageId)}<button class="round-action" style="position:absolute;right:6px;top:6px" data-gallery-kind="arc" data-anime="${a.id}" data-item="${x.id}" aria-label="Open arc gallery">▧</button></div><div class="arc-content"><div class="arc-title"><strong>${esc(x.name)}</strong><span class="status ${x.status}">${x.status}</span></div><div class="meta">Episodes ${x.start}–${x.end} · ${(x.imageIds||[]).length} photos</div><div class="bar"><span style="width:${progress}%"></span></div><div class="arc-controls"><label>Current episode<input data-field="current" type="number" min="0" max="${x.end}" value="${x.current}"></label><label>Status<select data-field="status">${["Planned","Watching","Completed","Dropped"].map(s=>`<option ${x.status===s?"selected":""}>${s}</option>`).join("")}</select></label><label>Rating (0–10)<input data-field="rating" type="number" min="0" max="10" step=".5" value="${x.rating||0}"></label></div><div class="arc-actions"><button class="small-btn" data-gallery-kind="arc" data-anime="${a.id}" data-item="${x.id}">▧ Gallery</button><button class="small-btn" data-delete="${x.id}">Delete arc</button></div></div></article>`}).join("");hydrateImages()}
+function renderArcs(){const a=selectedAnime();if(!a){$("arcList").innerHTML="";$("emptyArcs").classList.remove("hidden");$("arcAnimeBanner").classList.add("hidden");return}$("emptyArcs").classList.toggle("hidden",a.arcs.length>0);$("arcAnimeBanner").classList.remove("hidden");$("arcAnimeBanner").innerHTML=`${a.coverImageId?imageMarkup(a.coverImageId):'<div class="arc-banner-placeholder">✦</div>'}<div><strong>${esc(a.title)}</strong><small>${a.arcs.length} story arcs · ${watchedCount(a)}/${a.totalEpisodes||"?"} episodes watched</small><label class="total-episodes-edit">Total anime episodes<input data-total-episodes="${a.id}" type="number" min="1" max="10000" value="${a.totalEpisodes||""}" placeholder="Set total"></label></div><button class="small-btn" data-gallery-kind="anime" data-anime="${a.id}">Anime gallery</button>`;
+ $("arcList").innerHTML=a.arcs.map(x=>{const arcLength=Math.max(1,x.end-x.start+1),arcWatched=x.status==="Completed"?arcLength:Math.min(arcLength,Math.max(0,+x.current||0));const progress=Math.min(100,Math.max(0,arcWatched/arcLength*100));return `<article class="arc-card" data-arc="${x.id}"><div class="arc-cover">${imageMarkup(x.coverImageId)}<button class="round-action" style="position:absolute;right:6px;top:6px" data-gallery-kind="arc" data-anime="${a.id}" data-item="${x.id}" aria-label="Open arc gallery">▧</button></div><div class="arc-content"><div class="arc-title"><strong>${esc(x.name)}</strong><span class="status ${x.status}">${x.status}</span></div><div class="meta">Episodes ${x.start}–${x.end} · ${(x.imageIds||[]).length} photos</div><div class="bar"><span style="width:${progress}%"></span></div><div class="arc-controls"><label>Episodes watched<input data-field="current" type="number" min="0" max="${arcLength}" value="${arcWatched}"></label><label>Status<select data-field="status">${["Planned","Watching","Completed","Dropped"].map(s=>`<option ${x.status===s?"selected":""}>${s}</option>`).join("")}</select></label><label>Rating (0–10)<input data-field="rating" type="number" min="0" max="10" step=".5" value="${x.rating||0}"></label></div><div class="arc-actions"><button class="small-btn" data-gallery-kind="arc" data-anime="${a.id}" data-item="${x.id}">▧ Gallery</button><button class="small-btn" data-delete="${x.id}">Delete arc</button></div></div></article>`}).join("");hydrateImages()}
 function showTab(tab, push=true){
  const arcs=tab==="arcs";
  $("myListsSection").classList.toggle("hidden",arcs);
+ $("watchingSection").classList.add("hidden");
  $("arcsPanel").classList.toggle("hidden",!arcs);
+ $("homeScreenBtn").classList.toggle("active",!arcs);$("watchingScreenBtn").classList.remove("active");
  if(arcs){
    if(!data.anime.length){toast("Add an anime first");return;}
    renderArcs();appScreen="arcs";
@@ -66,11 +75,13 @@ function showTab(tab, push=true){
 }
 function returnToHome(){
  if($("listDetailDialog").open)$("listDetailDialog").close();
- $("arcsPanel").classList.add("hidden");
+ $("arcsPanel").classList.add("hidden");$("watchingSection").classList.add("hidden");
  $("myListsSection").classList.remove("hidden");
+ $("homeScreenBtn").classList.add("active");$("watchingScreenBtn").classList.remove("active");
  appScreen="home";activeListId=null;
  window.scrollTo({top:0,behavior:"instant"});
 }
+function showCurrentlyWatching(push=true){if($("listDetailDialog").open)$("listDetailDialog").close();$("myListsSection").classList.add("hidden");$("arcsPanel").classList.add("hidden");$("watchingSection").classList.remove("hidden");$("homeScreenBtn").classList.remove("active");$("watchingScreenBtn").classList.add("active");appScreen="watching";renderCurrentlyWatching();if(push)history.pushState({animeArcScreen:"watching"},"",location.href);window.scrollTo({top:0,behavior:"instant"})}
 function handleAppBack(){
  if(appScreen==="arcs"){
    if(history.state?.animeArcScreen==="arcs"){history.back();return;}
@@ -81,15 +92,19 @@ function handleAppBack(){
  }else if(appScreen==="list"){
    if(history.state?.animeArcScreen==="list"){history.back();return;}
    returnToHome();
- }else returnToHome();
+ }else if(appScreen==="watching"){if(history.state?.animeArcScreen==="watching")history.back();else returnToHome()}else returnToHome();
 }
 function openGallery(kind,animeId,itemId){galleryTarget={kind,animeId,itemId};const item=itemByTarget(),anime=data.anime.find(a=>a.id===animeId);if(!item)return;$("galleryEyebrow").textContent=kind==="anime"?"ANIME IMAGE COLLECTION":"STORY ARC IMAGE COLLECTION";$("galleryTitle").textContent=kind==="anime"?anime.title:item.name;renderGallery();$("galleryDialog").showModal()}
 async function renderGallery(){const item=itemByTarget();if(!item)return;const ids=item.imageIds||[];$("galleryEmpty").classList.toggle("hidden",ids.length>0);const grid=$("galleryGrid");grid.innerHTML=ids.map(id=>`<div class="gallery-item ${item.coverImageId===id?"cover":""}" data-gallery-image="${id}"><img data-image-id="${id}" alt="Gallery photo"><div class="gallery-tools"><button data-cover="${id}" title="Set as cover">★</button><button data-remove-image="${id}" title="Remove photo">×</button></div>${item.coverImageId===id?'<span class="cover-label">COVER</span>':''}</div>`).join("");hydrateImages()}
 $("backToListsBtn").onclick=()=>handleAppBack();
+$("homeScreenBtn").onclick=()=>{if(appScreen!=="home"){history.pushState({animeArcScreen:"home"},"",location.href);returnToHome()}};
+$("watchingScreenBtn").onclick=()=>showCurrentlyWatching(true);
+$("watchingGrid").addEventListener("click",e=>{const b=e.target.closest("[data-watch-open]");if(!b)return;const animeId=b.dataset.watchOpen;activeListId=null;$("animeSelect").value=animeId;showTab("arcs")});
 history.replaceState({animeArcScreen:"home"},"",location.href);
 window.addEventListener("popstate",e=>{
  const state=e.state||{animeArcScreen:"home"};
- if(state.animeArcScreen==="list"){
+ if(state.animeArcScreen==="watching"){if($("listDetailDialog").open)$("listDetailDialog").close();$("myListsSection").classList.add("hidden");$("arcsPanel").classList.add("hidden");$("watchingSection").classList.remove("hidden");$("homeScreenBtn").classList.remove("active");$("watchingScreenBtn").classList.add("active");appScreen="watching";renderCurrentlyWatching()}
+ else if(state.animeArcScreen==="list"){
    $("arcsPanel").classList.add("hidden");$("myListsSection").classList.add("hidden");
    activeListId=state.listId||activeListId;appScreen="list";
    if(activeListId&&data.lists.some(l=>l.id===activeListId)){
@@ -105,7 +120,7 @@ window.addEventListener("popstate",e=>{
 $("listDetailDialog").addEventListener("cancel",e=>{e.preventDefault();handleAppBack()});
 $("listDetailDialog").querySelector(".list-back").onclick=()=>handleAppBack();
 $("addAnimeBtn").onclick=()=>$("animeDialog").showModal();document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
-$("animeForm").addEventListener("submit",async e=>{e.preventDefault();const a={id:uid(),title:$("animeTitle").value.trim(),format:$("animeFormat").value,status:"Planned",arcs:[],imageIds:[]};data.anime.push(a);const files=[...$("newAnimePhotos").files];$("animeDialog").close();$("animeTitle").value="";$("newAnimePhotos").value="";save();if(files.length)await addFiles(a,files);toast("Anime added to your library")});
+$("animeForm").addEventListener("submit",async e=>{e.preventDefault();const a={id:uid(),title:$("animeTitle").value.trim(),format:$("animeFormat").value,status:"Planned",totalEpisodes:Math.max(1,+$("animeTotalEpisodes").value||1),arcs:[],imageIds:[]};data.anime.push(a);const files=[...$("newAnimePhotos").files];$("animeDialog").close();$("animeTitle").value="";$("animeTotalEpisodes").value="";$("newAnimePhotos").value="";save();if(files.length)await addFiles(a,files);toast("Anime added to your library")});
 $("animeSelect").addEventListener("change",()=>{closeArcForm();renderArcs()});
 function closeArcForm(){$("arcForm").classList.add("hidden");$("toggleArcFormBtn").setAttribute("aria-expanded","false")}
 $("toggleArcFormBtn").addEventListener("click",()=>{const opening=$("arcForm").classList.contains("hidden");$("arcForm").classList.toggle("hidden",!opening);$("toggleArcFormBtn").setAttribute("aria-expanded",String(opening));if(opening){$("arcName").focus();$("arcForm").scrollIntoView({behavior:"smooth",block:"nearest"})}});
@@ -117,8 +132,9 @@ $("listAddTitlesBtn").onclick=()=>{if(!data.anime.length){toast("Add anime to yo
 $("listRowsBtn").onclick=()=>{listViewMode="rows";renderListDetail()};$("listGridBtn").onclick=()=>{listViewMode="grid";renderListDetail()};$("listEditBtn").onclick=editActiveList;$("listMoreBtn").onclick=listOptions;
 $("saveListMembership").addEventListener("click",()=>{const selected=[...$("listMembershipOptions").querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);if(membershipMode==="anime"){const anime=data.anime.find(a=>a.id===membershipAnimeId);if(!anime)return;(data.lists||[]).forEach(l=>{l.animeIds=l.animeIds.filter(id=>id!==membershipAnimeId);if(selected.includes(l.id))l.animeIds.push(membershipAnimeId)})}else{const list=data.lists.find(l=>l.id===membershipListId);if(!list)return;list.animeIds=[...list.animeIds.filter(id=>selected.includes(id)),...selected.filter(id=>!list.animeIds.includes(id))]}$("listMembershipDialog").close();save();toast("Anime lists updated")});
 $("arcAnimeBanner").addEventListener("click",e=>{const b=e.target.closest("[data-gallery-kind]");if(b)openGallery("anime",b.dataset.anime)});
+$("arcAnimeBanner").addEventListener("change",e=>{const input=e.target.closest("[data-total-episodes]");if(!input)return;const a=data.anime.find(x=>x.id===input.dataset.totalEpisodes);if(a){a.totalEpisodes=Math.max(1,+input.value||1);save();renderArcs();toast("Total episode count updated")}});
 $("arcForm").addEventListener("submit",async e=>{e.preventDefault();const a=selectedAnime(),start=+$("arcStart").value,end=+$("arcEnd").value;if(!a||end<start){toast("Check the episode range");return}const arc={id:uid(),name:$("arcName").value.trim(),start,end,current:0,status:"Planned",rating:0,imageIds:[]};a.arcs.push(arc);const files=[...$("newArcPhotos").files];$("arcName").value="";$("newArcPhotos").value="";closeArcForm();save();if(files.length)await addFiles(arc,files);toast("Story arc added")});
-$("arcList").addEventListener("change",e=>{const card=e.target.closest("[data-arc]");if(!card)return;const a=selectedAnime(),arc=a?.arcs.find(x=>x.id===card.dataset.arc);if(!arc)return;const f=e.target.dataset.field;if(f==="current")arc.current=Math.min(arc.end,Math.max(0,+e.target.value||0));if(f==="rating")arc.rating=Math.min(10,Math.max(0,+e.target.value||0));if(f==="status"){arc.status=e.target.value;if(arc.status==="Completed")arc.current=arc.end}save()});
+$("arcList").addEventListener("change",e=>{const card=e.target.closest("[data-arc]");if(!card)return;const a=selectedAnime(),arc=a?.arcs.find(x=>x.id===card.dataset.arc);if(!arc)return;const f=e.target.dataset.field;if(f==="current"){const len=Math.max(1,arc.end-arc.start+1);arc.current=Math.min(len,Math.max(0,+e.target.value||0));arc.status=arc.current>=len?"Completed":arc.current>0?"Watching":"Planned"}if(f==="rating")arc.rating=Math.min(10,Math.max(0,+e.target.value||0));if(f==="status"){arc.status=e.target.value;if(arc.status==="Completed")arc.current=arc.end}save()});
 $("arcList").addEventListener("click",e=>{const g=e.target.closest("[data-gallery-kind]");if(g){openGallery("arc",g.dataset.anime,g.dataset.item);return}const b=e.target.closest("[data-delete]");if(!b)return;const a=selectedAnime();if(confirm("Delete this story arc and its gallery photos?")){const old=a.arcs.find(x=>x.id===b.dataset.delete);(old?.imageIds||[]).forEach(id=>deleteImage(id).catch(()=>{}));a.arcs=a.arcs.filter(x=>x.id!==b.dataset.delete);save()}});
 $("galleryUpload").addEventListener("change",async e=>{const item=itemByTarget();if(item)await addFiles(item,e.target.files);e.target.value="";renderGallery()});
 $("galleryGrid").addEventListener("click",async e=>{const item=itemByTarget();if(!item)return;const cover=e.target.closest("[data-cover]");if(cover){item.coverImageId=cover.dataset.cover;save();renderGallery();return}const remove=e.target.closest("[data-remove-image]");if(remove){const id=remove.dataset.removeImage;item.imageIds=item.imageIds.filter(x=>x!==id);if(item.coverImageId===id)item.coverImageId=item.imageIds[0]||null;await deleteImage(id).catch(()=>{});save();renderGallery()}});
