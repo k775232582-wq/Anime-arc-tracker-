@@ -33,3 +33,10 @@ VERSION 8 NAVIGATION
 - The home screen shows only My Lists; the All/My Lists filter and Insights/Story arcs tabs are removed.
 - Story arcs appear only after opening an anime from inside a list.
 - Android/browser Back returns from story arcs to the open list, then from the list to My Lists home.
+
+VERSION 11 FEATURES
+- Watch time is displayed in full form (for example, 2h 40min).
+- Removed the per-episode duration note from the dashboard.
+- Favourite anime and favourite story arcs have a dedicated Favourites screen.
+- Anime can be explicitly marked fully completed independently of individual arc completion.
+- Existing anime, arc, list and image storage identifiers are preserved.
