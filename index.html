@@ -25,12 +25,12 @@
   </section>
 
   <section id="arcsPanel" class="panel hidden">
-    <div class="section-head"><div><div class="eyebrow">FOLLOW THE STORY</div><h2>Story arcs</h2></div></div>
+    <div class="section-head"><div><div class="eyebrow">FOLLOW THE STORY</div><h2>Story arcs</h2></div><button id="toggleArcFormBtn" class="add-arc-icon" type="button" aria-label="Add a story arc" title="Add a story arc" aria-expanded="false">+</button></div>
     <label class="select-wrap">Choose anime<select id="animeSelect"></select></label>
     <div id="arcAnimeBanner" class="arc-anime-banner hidden"></div>
     <div id="arcList" class="arc-list"></div>
-    <div id="emptyArcs" class="empty hidden"><div class="empty-symbol">⌁</div><h3>No story arcs yet</h3><p>Add the first arc for this anime below.</p></div>
-    <form id="arcForm" class="form-card">
+    <div id="emptyArcs" class="empty hidden"><div class="empty-symbol">⌁</div><h3>No story arcs yet</h3><p>Tap the + button above to add your first story arc.</p></div>
+    <form id="arcForm" class="form-card hidden">
       <div class="form-heading"><span class="form-icon">＋</span><div><h3>Add a story arc</h3><p>Give each arc its own artwork gallery.</p></div></div>
       <label>Arc name<input id="arcName" required maxlength="80" placeholder="e.g. Chunin Exams"></label>
       <div class="two"><label>Start episode<input id="arcStart" type="number" min="1" value="1" required></label><label>End episode<input id="arcEnd" type="number" min="1" value="12" required></label></div>
