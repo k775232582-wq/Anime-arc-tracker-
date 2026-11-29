@@ -1,7 +1,7 @@
 {
   "name": "ARCTRACKER",
   "short_name": "ARCTRACKER",
-  "description": "ARCTRACKER — titles, story arcs, watchlist and progress.",
+  "description": "ARCTRACKER — anime collection, story arcs and watch progress.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#10141c",
@@ -14,5 +14,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "17"
+  "version": "18"
 }

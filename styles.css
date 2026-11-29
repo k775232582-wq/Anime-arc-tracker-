@@ -263,3 +263,26 @@ body{font-family:'Outfit','DM Sans',system-ui,sans-serif}
 .anime-detail-actions #animeRenameBtn{grid-column:1/-1}
 #watchlistSection .section-head{margin-bottom:16px}
 @media(max-width:420px){.screen-nav{gap:4px}.screen-nav button{padding:10px 9px;font-size:10px}}
+
+/* V18: compact overflow menus and cleaner home screen */
+footer{display:none!important}
+.list-card-shell{position:relative}
+.list-card-shell .list-card{padding-right:8px}
+.list-card-menu{flex:0 0 38px;width:38px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:26px;line-height:1;display:grid;place-items:center}
+.list-card-menu:active{background:#ffffff12;color:var(--text)}
+.list-card-shell.reorder-active .list-card-menu{display:none}
+.list-detail-top-actions{display:none!important}
+.list-detail-top{justify-content:flex-start}
+.more-menu-trigger{min-width:48px;min-height:44px;border:1px solid var(--border,#303546);border-radius:14px;background:#1a1d2b;color:var(--text);font-size:21px;letter-spacing:2px;display:inline-flex;align-items:center;justify-content:center}
+.anime-detail-actions{display:flex;align-items:center;gap:10px}
+.anime-detail-actions #animeDetailsBtn{flex:1}
+.anime-detail-actions #animeMoreBtn{flex:0 0 54px}
+.modal-head-actions{display:flex;align-items:center;gap:10px}
+.arc-detail-actions button{min-height:42px}
+.action-menu-modal{max-width:390px}
+.action-menu-items{display:flex;flex-direction:column;gap:8px}
+.action-menu-item{width:100%;min-height:48px;padding:12px 14px;border:1px solid #ffffff12;border-radius:13px;background:#202333;color:var(--text);font:inherit;text-align:left}
+.action-menu-item:active{background:#30364a}
+.action-menu-item.danger-text{color:#ff8b9a;border-color:#ff8b9a33;background:#2b202c}
+.list-detail-actions{align-items:center}
+.list-detail-actions .list-more-button{min-width:56px}
