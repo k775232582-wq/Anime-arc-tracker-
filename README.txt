@@ -71,8 +71,14 @@ UPDATE
 Replace the existing site files with the files in this ZIP after exporting a backup. Keep the same browser profile and do not clear site data; the local database key and image database are unchanged.
 
 
-V21 updates:
+V22 updates:
 - Grid view displays anime posters without names; list view retains full anime names.
 - Currently Watching section eyebrow is MY ANIME.
 - Added a local profile panel with editable display name, username, and profile photo, plus completion, episode, and list stats.
 - Profile data is stored locally with the tracker data; export a backup to preserve it.
+
+
+VERSION 22 UPDATES
+- Anime/movie collection pages now open in grid view by default; users can still switch to list view.
+- Dashboard header now shows the saved profile photo in a circular avatar and the saved display name beside it.
+- Profile photo and display name refresh automatically after saving profile changes.
