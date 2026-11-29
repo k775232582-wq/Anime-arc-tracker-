@@ -1,43 +1,30 @@
-ANIME ARC TRACKER 2.0 - PHONE-FRIENDLY PWA
+ANIME ARC TRACKER — VERSION 7
+LISTS-FIRST HOME · FULL-SCREEN LISTS · DIRECT ARC NAVIGATION
 
-WHAT'S NEW
-- Redesigned visual interface with anime poster cards.
-- Add multiple photos to every anime's image gallery.
-- Add multiple photos to every story arc's image gallery.
-- Choose a cover photo for each anime and each arc.
-- Photos are resized before saving and stored in browser IndexedDB.
-- Full backup and restore now includes gallery photos.
-- Existing anime and story arc records are preserved when updating this version.
+WHAT CHANGED
+- The home screen now opens on My Lists. The large Anime Library section has been removed from the visible dashboard.
+- Add anime remains available from the My Lists header.
+- The + button creates custom lists.
+- Opening a list takes over the full screen and displays its cover collage and ranked anime poster grid.
+- Tapping an anime poster or title inside a list opens that anime's Story Arcs screen directly.
+- The Story Arcs screen includes a My Lists back button.
+- Existing list rename, reorder, delete, grid/list view, and Add Titles controls remain available.
+- Anime and arc photo galleries are unchanged.
 
-PUBLISHING AN UPDATE
-1. Replace index.html, styles.css, app.js and sw.js in the existing GitHub repository.
-2. Commit the changes to the main branch.
-3. Wait for GitHub Pages to deploy the update.
-4. Reopen the website in Chrome and refresh. If the old version remains, close the installed app and reopen it after a short wait.
+UPDATE YOUR EXISTING GITHUB PAGES SITE (ANDROID)
+1. In your current app, open Backup & Restore and download a full backup first.
+2. Download this ZIP and extract it on your phone.
+3. Open your GitHub repository in Chrome.
+4. Replace the files in the repository with the files from the extracted anime_arc_tracker_pwa folder:
+   index.html, styles.css, app.js, sw.js, manifest.webmanifest, icon.svg, README.txt.
+5. Commit the changes to the main branch.
+6. Wait for GitHub Pages to deploy, then reopen your website.
+7. If the old screen remains, close the installed PWA/browser tab and reopen the website. The service worker cache has been versioned to v7.
 
-DATA
-- Anime and arc records are stored in browser local storage.
-- Gallery images are stored in browser IndexedDB on this device.
-- Data does not automatically sync between devices.
-- Use Backup & Restore regularly. The full backup includes gallery photos.
+DATA SAFETY
+- The localStorage database key remains animeArcTracker.v1.
+- The IndexedDB image database remains animeArcTrackerImages, store images.
+- Existing anime, arcs, and gallery images should remain in the same browser profile on the same device.
+- Keep the downloaded backup before updating. Clearing browser/site data or using another browser/device can remove access to locally stored data.
 
-This is a Progressive Web App (PWA), not a compiled APK.
-
-
-VERSION 5 LISTS
-- Profile-style My Lists section appears directly below the anime library.
-- List rows use artwork from included anime as a layered cover collage.
-- All / My Lists filters and a compact create-list button.
-- Expand a list to add or remove anime.
-- Existing local data format and storage key are preserved.
-- List visibility is shown as Personal; lists are stored locally and are not publicly shared.
-
-
-VERSION 6 — PROFILE-STYLE CUSTOM LISTS
-- My Lists is placed immediately after the anime library section on the dashboard.
-- Create multiple custom lists from the + control.
-- Open a list to see a profile-style detail page with a collage cover, owner label, title count, Add Titles action, and grid/list view toggle.
-- Every anime in a list receives a numbered rank badge based on its position.
-- Use the up/down controls to reorder anime and change their rank.
-- Rename a list using the edit icon. Use the three-dot menu to move a list up/down or delete it.
-- Existing anime, arcs, and galleries continue using the same local storage key and IndexedDB image store. Export a backup before replacing files.
+This is a Progressive Web App source package, not a signed Android APK.
