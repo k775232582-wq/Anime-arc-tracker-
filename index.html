@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17191c"><meta name="app-version" content="19.0"><meta name="description" content="A visual anime library and story arc tracker.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=19">
+<meta name="theme-color" content="#17191c"><meta name="app-version" content="21.0"><meta name="description" content="A visual anime library and story arc tracker.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=21">
 <title>ARCTRACKER</title>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#top" aria-label="ARCTRACKER home"><span class="brand-mark">A<span>✦</span></span><span><b>ARC<span>TRACKER</span></b><small>MY ANIME UNIVERSE</small></span></a>
-  <button id="backupBtn" class="icon-btn" aria-label="Backup and restore" title="Backup and restore">⇧</button>
+  <div class="topbar-actions"><button id="profileBtn" class="profile-trigger" type="button" aria-label="Open profile"><span id="profileAvatarMini">✦</span></button><button id="backupBtn" class="icon-btn" aria-label="Backup and restore" title="Backup and restore">⇧</button></div>
 </header>
 <section class="watch-summary" aria-label="Your anime watching summary">
   <div class="watch-summary-head"><span class="eyebrow">MY WATCHING JOURNEY</span></div>
@@ -31,7 +31,7 @@
   </section>
 
   <section id="watchingSection" class="panel hidden">
-    <div class="section-head"><div><div class="eyebrow">YOUR ANIME</div><h2>Currently Watching</h2></div><button id="addAnimeBtn" class="list-add-anime" type="button">＋ Add anime</button></div>
+    <div class="section-head"><div><div class="eyebrow">MY ANIME</div><h2>Currently Watching</h2></div><button id="addAnimeBtn" class="list-add-anime" type="button">＋ Add anime</button></div>
     <div id="watchingGrid" class="watching-grid"></div>
     <p id="watchingEmpty" class="empty-note hidden">No anime yet. Add an anime to your collection.</p>
   </section>
@@ -61,7 +61,7 @@
 
 <dialog id="galleryDialog" class="modal gallery-modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow" id="galleryEyebrow">IMAGE COLLECTION</div><h2 id="galleryTitle">Gallery</h2></div><button type="button" class="close" data-close="galleryDialog">×</button></div><p class="gallery-help">Add multiple photos. Choose one as the cover image; all photos stay in this item's gallery.</p><label class="gallery-upload">＋ Add photos from device<input id="galleryUpload" type="file" accept="image/*" multiple></label><div id="galleryGrid" class="gallery-grid"></div><p id="galleryEmpty" class="empty-note">No photos yet. Add images from your phone.</p></div></dialog>
 
-<dialog id="backupDialog" class="modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow">KEEP YOUR COLLECTION SAFE</div><h2>Backup & restore</h2></div><button type="button" class="close" data-close="backupDialog">×</button></div><p class="muted">Your anime records and gallery photos are stored on this device. Export a backup regularly, especially before changing phones or clearing browser data.</p><button type="button" id="exportBtn" class="primary wide">↓ Download full backup</button><label class="file-label">Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label></div></dialog>
+<dialog id="profileDialog" class="modal profile-modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow">YOUR SPACE</div><h2>My Profile</h2></div><button type="button" class="close" data-close="profileDialog">×</button></div><div class="profile-hero"><div id="profileAvatarDisplay" class="profile-avatar">✦</div><div><h2 id="profileNameDisplay">My Profile</h2><p id="profileHandleDisplay">@myanime</p></div></div><div class="profile-stats"><article><strong id="profileWatchedStat">0</strong><small>Completed</small></article><article><strong id="profileEpisodeStat">0</strong><small>Episodes watched</small></article><article><strong id="profileListsStat">0</strong><small>My lists</small></article></div><form id="profileForm" class="profile-edit-form"><label>Display name<input id="profileNameInput" maxlength="40" placeholder="Your name"></label><label>Username<input id="profileHandleInput" maxlength="30" placeholder="@username"></label><label class="upload-field">Profile photo<input id="profilePhotoInput" type="file" accept="image/*"><small>Choose a photo from your device.</small></label><button class="primary wide" type="submit">Save profile</button></form></div></dialog><dialog id="backupDialog" class="modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow">KEEP YOUR COLLECTION SAFE</div><h2>Backup & restore</h2></div><button type="button" class="close" data-close="backupDialog">×</button></div><p class="muted">Your anime records and gallery photos are stored on this device. Export a backup regularly, especially before changing phones or clearing browser data.</p><button type="button" id="exportBtn" class="primary wide">↓ Download full backup</button><label class="file-label">Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label></div></dialog>
 <dialog id="listDetailDialog" class="modal list-detail-modal"><div class="dialog-form">
   <div class="list-detail-top"><button type="button" class="close list-back" data-close="listDetailDialog" aria-label="Back">‹</button></div>
   <div class="list-detail-profile"><div class="list-cover-wrap"><div id="listDetailCover" class="list-detail-cover"></div></div><div class="list-detail-info"><h2 id="listDetailName">Anime</h2><div class="list-owner"><span class="owner-avatar">A✦</span><span>My collection</span></div><div class="list-privacy-line"><span>▥ <b id="listDetailCount">0</b></span></div></div></div>
