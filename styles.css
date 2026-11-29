@@ -342,3 +342,9 @@ body{background:radial-gradient(ellipse at 92% 0%,#ff914d12,transparent 35%),var
 @media(hover:hover){.list-card-shell:hover,.watching-card:hover,.arc-row-card:hover,.ranked-anime-card:hover,.favorite-rank-card:hover{transform:translateY(-3px);border-color:#ff914d70;box-shadow:0 10px 26px #0005}.primary:hover{filter:brightness(1.07);box-shadow:0 9px 26px #f47b3938}.small-btn:hover,.icon-btn:hover{border-color:#ff914d80}}
 button:active{transition-duration:.08s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* V20: searchable membership picker and readable default list view */
+.membership-search{width:100%;min-height:44px;margin:2px 0 12px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);font:500 13px 'Plus Jakarta Sans',sans-serif;outline:none}
+.membership-search:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.list-membership-options{max-height:min(48vh,420px);overflow:auto;overscroll-behavior:contain}
+.ranked-anime-row .rank-row-open strong{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
