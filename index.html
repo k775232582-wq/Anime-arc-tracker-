@@ -13,11 +13,9 @@
 </header>
 <main id="top">
   <section class="stats" aria-label="Your library statistics"><article><span class="stat-icon">▣</span><strong id="animeCount">0</strong><small>ANIME</small></article><article><span class="stat-icon">⌁</span><strong id="arcCount">0</strong><small>STORY ARCS</small></article><article><span class="stat-icon">✓</span><strong id="completedCount">0</strong><small>COMPLETED</small></article></section>
-  <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="library">My Lists</button><button class="tab" data-tab="arcs">Story arcs</button><button class="tab" data-tab="stats">Insights</button></nav>
 
   <section id="myListsSection" class="lists-section">
     <div class="section-head"><div><div class="eyebrow">YOUR PERSONAL COLLECTIONS</div><h2>My Lists <span id="listCount" class="list-count">0</span></h2></div><div class="list-head-actions"><button id="addAnimeBtn" class="list-add-anime" type="button">＋ Add anime</button><button id="createListBtn" class="list-create-icon" aria-label="Create a list" title="Create a list">＋</button></div></div>
-    <div class="list-filter-row" role="tablist" aria-label="Filter lists"><button class="list-filter active" data-list-filter="all" type="button">All</button><button class="list-filter" data-list-filter="mine" type="button">My Lists</button></div>
     <form id="createListForm" class="list-create-form hidden"><label>List name<input id="newListName" maxlength="40" required placeholder="e.g. Action anime"></label><button class="primary" type="submit">Create list</button></form>
     <div id="listsGrid" class="lists-grid"></div>
     <p id="emptyLists" class="empty-note hidden">No lists yet. Create your first list with +, then add anime using Add anime.</p>

@@ -107,3 +107,12 @@ body{font-family:'Outfit','DM Sans',system-ui,sans-serif}
 .arc-back-button{border:1px solid var(--line);background:var(--surface2);color:#ddd5ff;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:600}
 @media(min-width:620px){.list-detail-modal[open]{padding-inline:28px}.list-detail-items.grid-view{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}}
 @media(max-width:380px){.list-detail-modal[open]{padding-inline:12px}.list-detail-profile{grid-template-columns:112px 1fr;gap:12px}.list-detail-cover{height:145px}.list-detail-items.grid-view{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.ranked-title{font-size:9px;padding-inline:4px}.list-add-anime{padding:8px 9px;font-size:11px}}
+
+
+/* Version 8 — focused lists-only home and predictable Android back navigation */
+.tabs,.list-filter-row,#libraryPanel,#statsPanel{display:none!important}
+#myListsSection{display:block}
+#myListsSection.hidden{display:none!important}
+#arcsPanel{display:block}
+#arcsPanel.hidden{display:none!important}
+.list-detail-modal[open]{overscroll-behavior:contain;touch-action:pan-y}

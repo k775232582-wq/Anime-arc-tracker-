@@ -1,4 +1,4 @@
-ANIME ARC TRACKER — VERSION 7
+ANIME ARC TRACKER — VERSION 8
 LISTS-FIRST HOME · FULL-SCREEN LISTS · DIRECT ARC NAVIGATION
 
 WHAT CHANGED
@@ -28,3 +28,8 @@ DATA SAFETY
 - Keep the downloaded backup before updating. Clearing browser/site data or using another browser/device can remove access to locally stored data.
 
 This is a Progressive Web App source package, not a signed Android APK.
+
+VERSION 8 NAVIGATION
+- The home screen shows only My Lists; the All/My Lists filter and Insights/Story arcs tabs are removed.
+- Story arcs appear only after opening an anime from inside a list.
+- Android/browser Back returns from story arcs to the open list, then from the list to My Lists home.
