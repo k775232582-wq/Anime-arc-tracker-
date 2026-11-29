@@ -1,85 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#151923">
-<meta name="description" content="Track anime by story arcs and episode progress.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14"><meta name="description" content="A visual anime library and story arc tracker.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 <title>Anime Arc Tracker</title>
 </head>
 <body>
-<header class="top">
-  <div><div class="eyebrow">YOUR PERSONAL ANIME DATABASE</div><h1>Anime Arc Tracker</h1></div>
-  <button id="backupBtn" class="icon-btn" aria-label="Backup data" title="Backup / restore">↥</button>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Anime Arc Tracker home"><span class="brand-mark">A<span>✦</span></span><span><b>ARC<span>TRACKER</span></b><small>YOUR ANIME UNIVERSE</small></span></a>
+  <button id="backupBtn" class="icon-btn" aria-label="Backup and restore" title="Backup and restore">⇧</button>
 </header>
-<main>
-  <section class="stats" aria-label="Statistics">
-    <article><strong id="animeCount">0</strong><span>Anime</span></article>
-    <article><strong id="arcCount">0</strong><span>Total arcs</span></article>
-    <article><strong id="completedCount">0</strong><span>Completed</span></article>
-  </section>
-  <nav class="tabs">
-    <button class="tab active" data-tab="library">Library</button>
-    <button class="tab" data-tab="arcs">Arcs</button>
-    <button class="tab" data-tab="stats">Stats</button>
-  </nav>
+<main id="top">
+  <section class="hero"><div class="hero-copy"><div class="eyebrow">YOUR PERSONAL ANIME DATABASE</div><h1>Every story.<br><em>Every arc.</em></h1><p>Build your anime library, collect artwork and follow every story arc.</p></div><div class="hero-orbit"><span>アニメ</span><i>✦</i></div></section>
+  <section class="stats" aria-label="Your library statistics"><article><span class="stat-icon">▣</span><strong id="animeCount">0</strong><small>ANIME</small></article><article><span class="stat-icon">⌁</span><strong id="arcCount">0</strong><small>STORY ARCS</small></article><article><span class="stat-icon">✓</span><strong id="completedCount">0</strong><small>COMPLETED</small></article></section>
+  <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="library">Library</button><button class="tab" data-tab="arcs">Story arcs</button><button class="tab" data-tab="stats">Insights</button></nav>
 
   <section id="libraryPanel" class="panel">
-    <div class="section-head"><h2>My anime library</h2><button id="addAnimeBtn" class="primary">＋ Add anime</button></div>
-    <div id="animeList" class="list"></div>
-    <p id="emptyLibrary" class="empty hidden">Your library is empty. Add your first anime.</p>
+    <div class="section-head"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Anime library</h2></div><button id="addAnimeBtn" class="primary">＋ Add anime</button></div>
+    <label class="search-wrap"><span>⌕</span><input id="animeSearch" type="search" placeholder="Search your anime library…" autocomplete="off"></label>
+    <div id="animeList" class="anime-grid"></div>
+    <div id="emptyLibrary" class="empty hidden"><div class="empty-symbol">✦</div><h3>Your collection starts here</h3><p>Add an anime, then give it a poster and build its story arc timeline.</p><button class="primary" id="emptyAddBtn">＋ Add your first anime</button></div>
+    <p id="noSearchResults" class="empty-note hidden">No anime match your search.</p>
   </section>
 
   <section id="arcsPanel" class="panel hidden">
-    <div class="section-head"><h2>Story arcs</h2></div>
-    <label for="animeSelect">Choose anime</label>
-    <select id="animeSelect"></select>
-    <div id="arcList" class="list"></div>
-    <p id="emptyArcs" class="empty hidden">No arcs yet. Add the first story arc below.</p>
+    <div class="section-head"><div><div class="eyebrow">FOLLOW THE STORY</div><h2>Story arcs</h2></div></div>
+    <label class="select-wrap">Choose anime<select id="animeSelect"></select></label>
+    <div id="arcAnimeBanner" class="arc-anime-banner hidden"></div>
+    <div id="arcList" class="arc-list"></div>
+    <div id="emptyArcs" class="empty hidden"><div class="empty-symbol">⌁</div><h3>No story arcs yet</h3><p>Add the first arc for this anime below.</p></div>
     <form id="arcForm" class="form-card">
-      <h3>Add a story arc</h3>
+      <div class="form-heading"><span class="form-icon">＋</span><div><h3>Add a story arc</h3><p>Give each arc its own artwork gallery.</p></div></div>
       <label>Arc name<input id="arcName" required maxlength="80" placeholder="e.g. Chunin Exams"></label>
-      <div class="two">
-        <label>Start episode<input id="arcStart" type="number" min="1" value="1" required></label>
-        <label>End episode<input id="arcEnd" type="number" min="1" value="12" required></label>
-      </div>
-      <button class="primary" type="submit">Add story arc</button>
+      <div class="two"><label>Start episode<input id="arcStart" type="number" min="1" value="1" required></label><label>End episode<input id="arcEnd" type="number" min="1" value="12" required></label></div>
+      <label class="upload-field">Arc photos <span class="optional">OPTIONAL · MULTIPLE PHOTOS</span><input id="newArcPhotos" type="file" accept="image/*" multiple><small>Choose posters, screenshots or artwork from your phone.</small></label>
+      <button class="primary wide" type="submit">＋ Create story arc</button>
     </form>
   </section>
 
-  <section id="statsPanel" class="panel hidden">
-    <h2>Your statistics</h2>
-    <div class="progress-card">
-      <div class="big-number"><span id="statsCompleted">0</span><small> completed arcs</small></div>
-      <div class="bar"><span id="overallBar"></span></div>
-      <div id="statusBreakdown" class="breakdown"></div>
-    </div>
-  </section>
+  <section id="statsPanel" class="panel hidden"><div class="section-head"><div><div class="eyebrow">YOUR PROGRESS</div><h2>Insights</h2></div></div><div class="progress-card"><div class="progress-top"><div><small>ARC COMPLETION</small><div class="big-number"><span id="completionPercent">0</span><small>%</small></div></div><div class="progress-ring" id="progressRing"><span id="ringPercent">0%</span></div></div><div class="bar"><span id="overallBar"></span></div><div id="statusBreakdown" class="breakdown"></div></div><div class="insight-grid"><article><strong id="statsAnime">0</strong><span>Anime collected</span></article><article><strong id="statsArcs">0</strong><span>Arcs created</span></article><article><strong id="statsEpisodes">0</strong><span>Episodes watched</span></article></div></section>
 </main>
+<footer><span class="footer-mark">A✦</span><b>ANIME ARC TRACKER</b><span>YOUR COLLECTION · YOUR PROGRESS</span></footer>
 
-<dialog id="animeDialog">
-  <form id="animeForm" method="dialog" class="dialog-form">
-    <div class="section-head"><h2>Add anime</h2><button type="button" class="close" data-close="animeDialog">×</button></div>
-    <label>Anime title<input id="animeTitle" required maxlength="100" placeholder="e.g. Demon Slayer"></label>
-    <label>Format<select id="animeFormat"><option>TV</option><option>Movie</option><option>OVA</option><option>ONA</option><option>Special</option></select></label>
-    <button class="primary" type="submit">Save anime</button>
-  </form>
-</dialog>
+<dialog id="animeDialog" class="modal"><form id="animeForm" class="dialog-form"><div class="modal-head"><div><div class="eyebrow">ADD TO YOUR COLLECTION</div><h2>New anime</h2></div><button type="button" class="close" data-close="animeDialog">×</button></div><label>Anime title<input id="animeTitle" required maxlength="100" placeholder="e.g. Demon Slayer"></label><label>Format<select id="animeFormat"><option>TV</option><option>Movie</option><option>OVA</option><option>ONA</option><option>Special</option></select></label><label class="upload-field">Anime photos <span class="optional">OPTIONAL · MULTIPLE PHOTOS</span><input id="newAnimePhotos" type="file" accept="image/*" multiple><small>Add a poster or any images you want in this anime's gallery.</small></label><button class="primary wide" type="submit">Add to library</button></form></dialog>
 
-<dialog id="backupDialog">
-  <form method="dialog" class="dialog-form">
-    <div class="section-head"><h2>Backup & restore</h2><button type="button" class="close" data-close="backupDialog">×</button></div>
-    <p class="muted">Your tracker data is saved on this device. Export a backup regularly so you can move it to another phone.</p>
-    <button type="button" id="exportBtn" class="primary">Download backup</button>
-    <label class="file-label">Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label>
-  </form>
-</dialog>
+<dialog id="galleryDialog" class="modal gallery-modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow" id="galleryEyebrow">IMAGE COLLECTION</div><h2 id="galleryTitle">Gallery</h2></div><button type="button" class="close" data-close="galleryDialog">×</button></div><p class="gallery-help">Add multiple photos. Choose one as the cover image; all photos stay in this item's gallery.</p><label class="gallery-upload">＋ Add photos from device<input id="galleryUpload" type="file" accept="image/*" multiple></label><div id="galleryGrid" class="gallery-grid"></div><p id="galleryEmpty" class="empty-note">No photos yet. Add images from your phone.</p></div></dialog>
 
-<div id="toast" role="status" class="toast" aria-live="polite"></div>
-<footer>ANIME ARC TRACKER · Data stays on this device</footer>
+<dialog id="backupDialog" class="modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow">KEEP YOUR COLLECTION SAFE</div><h2>Backup & restore</h2></div><button type="button" class="close" data-close="backupDialog">×</button></div><p class="muted">Your anime records and gallery photos are stored on this device. Export a backup regularly, especially before changing phones or clearing browser data.</p><button type="button" id="exportBtn" class="primary wide">↓ Download full backup</button><label class="file-label">Restore from backup<input id="importFile" type="file" accept="application/json,.json"></label></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>

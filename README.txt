@@ -1,25 +1,24 @@
-ANIME ARC TRACKER - PHONE-FRIENDLY PWA SOURCE
+ANIME ARC TRACKER 2.0 - PHONE-FRIENDLY PWA
 
-WHAT THIS IS
-A Progressive Web App (PWA) source project. It is not an APK yet.
-It supports anime library management, story arcs, episode progress, statuses,
-ratings, local device storage, and JSON backup/restore.
+WHAT'S NEW
+- Redesigned visual interface with anime poster cards.
+- Add multiple photos to every anime's image gallery.
+- Add multiple photos to every story arc's image gallery.
+- Choose a cover photo for each anime and each arc.
+- Photos are resized before saving and stored in browser IndexedDB.
+- Full backup and restore now includes gallery photos.
+- Existing anime and story arc records are preserved when updating this version.
 
-IMPORTANT
-- Data is stored in the browser on the device.
-- Use Backup / Restore regularly.
-- Clearing browser site data may erase your tracker data.
-- For PWA installation and offline support, host the files on an HTTPS website.
-- To create an Android APK, publish the PWA to HTTPS and use PWABuilder
-  (https://www.pwabuilder.com/) to package it. APK/AAB packaging and signing
-  may require additional setup. Review the generated package before installing.
+PUBLISHING AN UPDATE
+1. Replace index.html, styles.css, app.js and sw.js in the existing GitHub repository.
+2. Commit the changes to the main branch.
+3. Wait for GitHub Pages to deploy the update.
+4. Reopen the website in Chrome and refresh. If the old version remains, close the installed app and reopen it after a short wait.
 
-PHONE-ONLY NEXT STEPS
-1. Extract this ZIP.
-2. Upload all files to a static HTTPS host (for example, a GitHub Pages site).
-3. Open the HTTPS site in Chrome on Android.
-4. Use Chrome menu > Add to Home screen / Install app.
-5. For an APK, enter the hosted HTTPS URL in PWABuilder and follow its Android
-   packaging instructions.
+DATA
+- Anime and arc records are stored in browser local storage.
+- Gallery images are stored in browser IndexedDB on this device.
+- Data does not automatically sync between devices.
+- Use Backup & Restore regularly. The full backup includes gallery photos.
 
-This project uses no external JavaScript libraries.
+This is a Progressive Web App (PWA), not a compiled APK.
