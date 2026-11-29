@@ -204,3 +204,42 @@ body{font-family:'Outfit','DM Sans',system-ui,sans-serif}
 .arc-rewatch-row span,.anime-rewatch-row strong{font-size:13px;color:var(--muted);font-weight:600}
 .anime-rewatch-row{margin:14px 0 4px}
 .anime-detail-actions{margin-top:10px}
+
+/* V15 compact arc rows and dedicated episode details */
+.arc-list{display:flex;flex-direction:column;gap:10px}
+.arc-row-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:11px 13px;background:var(--surface);border:1px solid var(--line);border-radius:16px;min-height:86px}
+.arc-row-cover{width:56px;height:68px;flex:0 0 56px;border-radius:9px;overflow:hidden;background:var(--surface3);display:grid;place-items:center}
+.arc-row-cover img{width:100%;height:100%;object-fit:cover}
+.arc-row-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+.arc-row-main strong{font:600 15px 'Space Grotesk',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arc-row-main small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arc-row-progress{height:4px;background:var(--surface3);border-radius:99px;overflow:hidden;margin-top:2px}
+.arc-row-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.arc-row-end{display:flex;align-items:center;gap:7px;flex-direction:column}
+.arc-row-chevron{font-size:22px;color:var(--muted);line-height:1}
+.arc-detail-modal{width:min(720px,calc(100% - 18px));max-height:90vh;overflow:auto}
+.arc-detail-shell{padding:22px}
+.arc-detail-overview{display:flex;gap:16px;padding:14px 0 18px;border-bottom:1px solid var(--line)}
+.arc-detail-poster{width:94px;height:126px;flex:0 0 94px;border-radius:12px;overflow:hidden;background:var(--surface2);display:grid;place-items:center}
+.arc-detail-poster img{width:100%;height:100%;object-fit:cover}
+.arc-detail-placeholder{font-size:28px;color:var(--accent)}
+.arc-detail-stats{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:13px}
+.arc-detail-stats strong{color:var(--text);font:600 16px 'Space Grotesk'}
+.arc-detail-stats label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.arc-detail-stats input,.arc-detail-stats select{width:90px;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text)}
+.arc-detail-toolbar{display:flex;justify-content:space-between;align-items:center;margin:18px 0 9px}
+.arc-detail-toolbar h3{margin:0;font:600 17px 'Space Grotesk'}
+.arc-detail-toolbar span{font-size:11px;color:var(--muted)}
+.arc-episode-list{display:flex;flex-direction:column;gap:7px}
+.arc-episode-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.episode-watch{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.episode-watch input{width:18px;height:18px;accent-color:var(--accent)}
+.episode-number{font-size:11px;font-weight:700;color:var(--accent2)}
+.episode-title-input{min-width:0;width:100%;border:0;background:transparent;color:var(--text);font:500 13px 'DM Sans';padding:5px}
+.episode-title-input:focus{outline:1px solid var(--accent);border-radius:6px}
+.episode-duration{grid-column:2;color:var(--muted);font-size:10px}
+.episode-state{grid-column:3;grid-row:1/3;color:var(--muted);font-size:10px;white-space:nowrap}
+.episode-state.watched{color:var(--green)}
+.arc-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.arc-detail-actions button{flex:1;min-width:100px}
+@media(max-width:420px){.arc-detail-shell{padding:16px}.arc-episode-row{grid-template-columns:auto minmax(0,1fr);gap:5px}.episode-state{grid-column:2;grid-row:2}.episode-duration{grid-column:2}.arc-detail-poster{width:78px;height:108px;flex-basis:78px}}
