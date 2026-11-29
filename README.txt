@@ -54,3 +54,18 @@ VERSION 14 UPDATES
 - Long-press a list or a title inside a list to reveal reorder controls.
 - Removed custom list-cover upload/change controls; list covers are generated from member anime artwork.
 - Added separate anime and story-arc rewatch counts. Rewatch starts a new progress pass while preserving the total watch count.
+
+
+VERSION 19 — CHARCOAL ORANGE VISUAL UPDATE
+- Updated the interface to a charcoal and orange colour palette.
+- Switched the app typography to Plus Jakarta Sans.
+- List cover collages now display no more than two anime/movie artworks.
+- Removed the Personal label from list cards and list details.
+- Story Arcs no longer displays the Choose anime selector; the selected title is retained internally.
+- Favourite section headings are Favourite Anime and Favourite Story Arc. Favourite cards show artwork and ranking only, without title labels.
+- List counts now distinguish Anime from Movies; mixed lists use Titles.
+- Renamed the list detail action to Add Titles.
+- Added subtle card entrance, hover, press and button feedback animations, with reduced-motion support.
+
+UPDATE
+Replace the existing site files with the files in this ZIP after exporting a backup. Keep the same browser profile and do not clear site data; the local database key and image database are unchanged.
