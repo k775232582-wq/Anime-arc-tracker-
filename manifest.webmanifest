@@ -1,6 +1,6 @@
 {
-  "name": "Anime Arc Tracker",
-  "short_name": "Anime Tracker",
+  "name": "ARCTRACKER",
+  "short_name": "ARCTRACKER",
   "description": "Track anime by story arcs.",
   "start_url": "./",
   "display": "standalone",

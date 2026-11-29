@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d14"><meta name="app-version" content="12.0"><meta name="description" content="A visual anime library and story arc tracker.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=12">
-<title>Anime Arc Tracker</title>
+<meta name="theme-color" content="#0b0d14"><meta name="app-version" content="13.0"><meta name="description" content="A visual anime library and story arc tracker.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=13">
+<title>ARCTRACKER</title>
 </head>
 <body>
 <header class="topbar">
@@ -24,19 +24,19 @@
 <nav class="screen-nav" aria-label="Main screens"><button type="button" id="watchingScreenBtn" class="active">Currently Watching</button><button type="button" id="homeScreenBtn">My Lists</button><button type="button" id="favoritesScreenBtn">Favourites</button></nav>
 <main id="top">
   <section id="myListsSection" class="lists-section">
-    <div class="section-head"><div><div class="eyebrow">YOUR PERSONAL COLLECTIONS</div><h2>My Lists <span id="listCount" class="list-count">0</span></h2></div><div class="list-head-actions"><button id="addAnimeBtn" class="list-add-anime" type="button">＋ Add title</button><button id="createListBtn" class="list-create-icon" aria-label="Create a list" title="Create a list">＋</button></div></div>
+    <div class="section-head"><div><div class="eyebrow">YOUR PERSONAL COLLECTIONS</div><h2>My Lists <span id="listCount" class="list-count">0</span></h2></div><div class="list-head-actions"><button id="createListBtn" class="list-create-icon" aria-label="Create a list" title="Create a list">＋</button></div></div>
     <form id="createListForm" class="list-create-form hidden"><label>List name<input id="newListName" maxlength="40" required placeholder="e.g. Action anime"></label><label class="list-cover-upload">Cover image (optional)<input id="newListCover" type="file" accept="image/*"></label><button class="primary" type="submit">Create list</button></form>
     <div id="listsGrid" class="lists-grid"></div>
     <p id="emptyLists" class="empty-note hidden">No lists yet. Tap + to create your first list, then open it and tap Add Titles.</p>
   </section>
 
   <section id="watchingSection" class="panel hidden">
-    <div class="section-head"><div><div class="eyebrow">YOUR ACTIVE SHOWS</div><h2>Currently Watching</h2></div></div>
+    <div class="section-head"><div><div class="eyebrow">YOUR ACTIVE SHOWS</div><h2>Currently Watching</h2></div><button id="addAnimeBtn" class="list-add-anime" type="button">＋ Add title</button></div>
     <div id="watchingGrid" class="watching-grid"></div>
     <p id="watchingEmpty" class="empty-note hidden">No anime in progress yet. Start watching an arc and it will appear here.</p>
   </section>
 
-  <section id="favoritesSection" class="panel hidden"><div class="section-head"><div><div class="eyebrow">YOUR PERSONAL PICKS</div><h2>Favourites</h2></div></div><div class="favorites-block"><h3>Favourite anime</h3><div id="favoriteAnimeGrid" class="favorites-grid"></div><p id="favoriteAnimeEmpty" class="empty-note hidden">No favourite anime yet. Mark anime as favourite from its story arc screen.</p></div><div class="favorites-block"><h3>Favourite story arcs</h3><div id="favoriteArcGrid" class="favorites-grid"></div><p id="favoriteArcEmpty" class="empty-note hidden">No favourite arcs yet. Add arcs to your favourites from their cards.</p></div></section>\n\n  <section id="arcsPanel" class="panel hidden">
+  <section id="favoritesSection" class="panel hidden"><div class="section-head"><div><div class="eyebrow">YOUR PERSONAL PICKS</div><h2>Favourites</h2></div><button id="toggleFavoritesEdit" class="small-btn" type="button">Edit ranking</button></div><div class="favorites-block"><h3>Favourite anime</h3><div id="favoriteAnimeGrid" class="favorites-grid"></div><p id="favoriteAnimeEmpty" class="empty-note hidden">No favourite anime yet. Mark anime as favourite from its story arc screen.</p></div><div class="favorites-block"><h3>Favourite story arcs</h3><div id="favoriteArcGrid" class="favorites-grid"></div><p id="favoriteArcEmpty" class="empty-note hidden">No favourite arcs yet. Add arcs to your favourites from their cards.</p></div></section>\n\n  <section id="arcsPanel" class="panel hidden">
     <div class="section-head"><div><div class="eyebrow">FOLLOW THE STORY</div><h2>Story arcs</h2></div><div class="arc-head-actions"><button id="backToListsBtn" class="arc-back-button" type="button">‹ My Lists</button><button id="toggleArcFormBtn" class="add-arc-icon" type="button" aria-label="Add a story arc" title="Add a story arc" aria-expanded="false">+</button></div></div>
     <label class="select-wrap">Choose anime<select id="animeSelect"></select></label>
     <div id="arcAnimeBanner" class="arc-anime-banner hidden"></div>
@@ -53,9 +53,9 @@
 
 
 </main>
-<footer><span class="footer-mark">A✦</span><b>ANIME ARC TRACKER</b><span>YOUR COLLECTION · YOUR PROGRESS</span></footer>
+<footer><span class="footer-mark">A✦</span><b>ARCTRACKER</b><span>MY ANIME UNIVERSE</span></footer>
 
-<dialog id="animeDialog" class="modal"><form id="animeForm" class="dialog-form"><div class="modal-head"><div><div class="eyebrow">ADD TO YOUR COLLECTION</div><h2>New anime</h2></div><button type="button" class="close" data-close="animeDialog">×</button></div><label>Anime title<input id="animeTitle" required maxlength="100" placeholder="e.g. Demon Slayer"></label><label>Total episodes<input id="animeTotalEpisodes" type="number" min="1" max="10000" placeholder="e.g. 26" required></label><label>Format<select id="animeFormat"><option>TV</option><option>Movie</option><option>OVA</option><option>ONA</option><option>Special</option></select></label><label class="upload-field">Anime photos <span class="optional">OPTIONAL · MULTIPLE PHOTOS</span><input id="newAnimePhotos" type="file" accept="image/*" multiple><small>Add a poster or any images you want in this anime's gallery.</small></label><button class="primary wide" type="submit">Add to library</button></form></dialog>
+<dialog id="animeDialog" class="modal"><form id="animeForm" class="dialog-form"><div class="modal-head"><div><div class="eyebrow">ADD TO YOUR COLLECTION</div><h2>New anime</h2></div><button type="button" class="close" data-close="animeDialog">×</button></div><label>Anime title<input id="animeTitle" required maxlength="100" placeholder="e.g. Demon Slayer"></label><div id="totalEpisodesField"><label>Total episodes<input id="animeTotalEpisodes" type="number" min="1" max="10000" placeholder="e.g. 26" required></label></div><div id="movieRuntimeField" class="hidden"><label>Movie runtime (minutes)<input id="movieRuntimeMinutes" type="number" min="1" max="1000" placeholder="e.g. 120"></label></div><label>Format<select id="animeFormat"><option>TV</option><option>Movie</option><option>OVA</option><option>ONA</option><option>Special</option></select></label><label class="upload-field">Anime photos <span class="optional">OPTIONAL · MULTIPLE PHOTOS</span><input id="newAnimePhotos" type="file" accept="image/*" multiple><small>Add a poster or any images you want in this anime's gallery.</small></label><button class="primary wide" type="submit">Add to library</button></form></dialog>
 
 <dialog id="galleryDialog" class="modal gallery-modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow" id="galleryEyebrow">IMAGE COLLECTION</div><h2 id="galleryTitle">Gallery</h2></div><button type="button" class="close" data-close="galleryDialog">×</button></div><p class="gallery-help">Add multiple photos. Choose one as the cover image; all photos stay in this item's gallery.</p><label class="gallery-upload">＋ Add photos from device<input id="galleryUpload" type="file" accept="image/*" multiple></label><div id="galleryGrid" class="gallery-grid"></div><p id="galleryEmpty" class="empty-note">No photos yet. Add images from your phone.</p></div></dialog>
 
@@ -71,5 +71,5 @@
 <dialog id="animeDetailDialog" class="modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow">ANIME TITLE</div><h2 id="animeDetailName">Anime</h2></div><button type="button" class="close" data-close="animeDetailDialog">×</button></div><div class="anime-detail-preview"><div id="animeDetailPoster"></div><div><p id="animeDetailMeta" class="muted"></p><p id="animeDetailProgress" class="muted"></p></div></div><div class="anime-detail-actions"><button type="button" id="animeDetailsBtn" class="primary">Details · Story arcs</button><button type="button" id="animeEditBtn" class="secondary">Edit ranking</button></div></div></dialog>
 <dialog id="listMembershipDialog" class="modal"><div class="dialog-form"><div class="modal-head"><div><div class="eyebrow">ORGANIZE YOUR ANIME</div><h2 id="listMembershipTitle">Add to lists</h2></div><button type="button" class="close" data-close="listMembershipDialog">×</button></div><p class="muted">Choose every list this anime should appear in.</p><div id="listMembershipOptions" class="list-membership-options"></div><button id="saveListMembership" class="primary wide" type="button">Save lists</button></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body></html>

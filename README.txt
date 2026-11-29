@@ -40,3 +40,11 @@ VERSION 11 FEATURES
 - Favourite anime and favourite story arcs have a dedicated Favourites screen.
 - Anime can be explicitly marked fully completed independently of individual arc completion.
 - Existing anime, arc, list and image storage identifiers are preserved.
+
+
+VERSION 13 UPDATE
+- Currently Watching screen no longer displays the Favourites section.
+- Add title button is on the Currently Watching screen.
+- Movies use runtime and watched minutes instead of episode totals. Movie minutes count toward total watch time.
+- Favourites can be ranked and reordered independently for anime and story arcs.
+- App title and installed app name use ARCTRACKER.
